@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import PageHero from '../components/PageHero.jsx';
+import CtaBand from '../components/CtaBand.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import { boutiqueProducts } from '../data/mockData.js';
 import './Boutique.css';
@@ -64,78 +66,100 @@ function Boutique() {
   );
 
   const setCategory = (key) => {
-    if (key === ALL_KEY) {
-      setSearchParams({});
-    } else {
-      setSearchParams({ categorie: key });
-    }
+    if (key === ALL_KEY) setSearchParams({});
+    else setSearchParams({ categorie: key });
   };
+
+  // N'affiche que les catégories qui ont des produits (+ "Tout").
+  const visibleCategories = [ALL_KEY, ...CATEGORY_KEYS.filter((key) => categoryCounts[key] > 0)];
+
+  const perks = [
+    { icon: 'fa-store', label: t('checkout.form.delivery.pickup') },
+    { icon: 'fa-truck', label: t('checkout.form.delivery.home') },
+    { icon: 'fa-mobile-screen-button', label: t('checkout.form.payment.mobile') },
+  ];
 
   return (
     <div className="page-boutique">
-      {/* HERO */}
-      <section className="shop-hero">
-        <div className="shop-overlay"></div>
+      <PageHero
+        image="/images/enora/enora-gamme.jpg"
+        eyebrow={t('boutique.hero.badge')}
+        title={t('boutique.hero.title')}
+        text={t('boutique.hero.description')}
+        current={t('footer.shop')}
+      >
+        {perks.map((p) => (
+          <span className="zp-hero-meta" key={p.icon}>
+            <i className={`fa-solid ${p.icon}`} aria-hidden="true"></i>
+            {p.label}
+          </span>
+        ))}
+      </PageHero>
 
-        <div className="container">
-          <div className="shop-hero-content">
-            <span className="shop-badge">{t('boutique.hero.badge')}</span>
-            <h1>{t('boutique.hero.title')}</h1>
-            <p>{t('boutique.hero.description')}</p>
-          </div>
-        </div>
-      </section>
-
-      {/* PRODUITS */}
-      <section className="featured-products">
-        <div className="container">
+      <section className="zp-section">
+        <div className="zn-wrap">
           {state.status === 'success' && (
-            <div className="shop-filters" role="group" aria-label={t('boutique.products.filterAriaLabel')}>
-              {[ALL_KEY, ...CATEGORY_KEYS].map((key) => (
-                <button
-                  type="button"
-                  key={key}
-                  className={`shop-filter${activeCategory === key ? ' active' : ''}`}
-                  onClick={() => setCategory(key)}
-                  aria-pressed={activeCategory === key}
-                >
-                  {t(`boutique.categories.${key}`)} ({categoryCounts[key]})
-                </button>
-              ))}
+            <div className="shop-toolbar">
+              <div className="zp-filters" role="group" aria-label={t('boutique.products.filterAriaLabel')}>
+                {visibleCategories.map((key) => (
+                  <button
+                    type="button"
+                    key={key}
+                    className={`zp-filter${activeCategory === key ? ' is-active' : ''}`}
+                    onClick={() => setCategory(key)}
+                    aria-pressed={activeCategory === key}
+                  >
+                    {t(`boutique.categories.${key}`)}
+                    <span className="zp-filter-count">{categoryCounts[key]}</span>
+                  </button>
+                ))}
+              </div>
+
+              <Link to="/panier" className="zn-btn zn-btn-ghost">
+                <i className="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                {t('nav.cart')}
+              </Link>
             </div>
           )}
 
           {state.status === 'loading' && (
-            <div className="products-grid">
+            <div className="shop-grid">
               {[1, 2, 3, 4].map((i) => (
-                <div className="product-skeleton" key={i}>
-                  <div className="skeleton-img"></div>
-                  <div className="skeleton-line short"></div>
-                  <div className="skeleton-line"></div>
+                <div className="shop-skeleton" key={i}>
+                  <div className="shop-skeleton-img"></div>
+                  <div className="shop-skeleton-line short"></div>
+                  <div className="shop-skeleton-line"></div>
                 </div>
               ))}
             </div>
           )}
 
           {state.status === 'error' && (
-            <div className="products-error">
+            <div className="zp-empty">
+              <i className="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
               <p>{t('boutique.products.error')}</p>
-              <button type="button" onClick={retry}>
+              <button type="button" className="zn-btn zn-btn-primary" onClick={retry}>
                 {t('boutique.products.retry')}
               </button>
             </div>
           )}
 
           {state.status === 'success' && state.data.length === 0 && (
-            <p className="products-empty">{t('boutique.products.empty')}</p>
+            <div className="zp-empty">
+              <i className="fa-solid fa-box-open" aria-hidden="true"></i>
+              <p>{t('boutique.products.empty')}</p>
+            </div>
           )}
 
           {state.status === 'success' && state.data.length > 0 && filteredProducts.length === 0 && (
-            <p className="products-empty">{t('boutique.products.emptyCategory')}</p>
+            <div className="zp-empty">
+              <i className="fa-solid fa-box-open" aria-hidden="true"></i>
+              <p>{t('boutique.products.emptyCategory')}</p>
+            </div>
           )}
 
           {state.status === 'success' && filteredProducts.length > 0 && (
-            <div className="products-grid">
+            <div className="shop-grid">
               {filteredProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
@@ -144,17 +168,12 @@ function Boutique() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="shop-cta">
-        <div className="container">
-          <h2>{t('boutique.cta.title')}</h2>
-          <p>{t('boutique.cta.text')}</p>
-
-          <Link to="/contact" className="cta-btn">
-            {t('boutique.cta.button')}
-          </Link>
-        </div>
-      </section>
+      <CtaBand title={t('boutique.cta.title')} text={t('boutique.cta.text')} image="/images/enora/enora-6kg.jpg">
+        <Link to="/contact" className="zn-btn zn-btn-accent">
+          {t('boutique.cta.button')}
+          <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </Link>
+      </CtaBand>
     </div>
   );
 }

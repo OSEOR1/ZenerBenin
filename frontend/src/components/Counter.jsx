@@ -1,5 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 
+// Groupe les milliers avec une espace normale (fr-FR utilise des espaces
+// insécables fines, presque invisibles dans certaines polices).
+const THIN_SPACES = new RegExp('[' + String.fromCharCode(0x202f, 0x00a0) + ']', 'g');
+
+function formatNumber(n) {
+  return n.toLocaleString('fr-FR').replace(THIN_SPACES, ' ');
+}
+
 function Counter({ target, prefix = '' }) {
   const [value, setValue] = useState(0);
   const ref = useRef(null);
@@ -44,7 +52,7 @@ function Counter({ target, prefix = '' }) {
   return (
     <span className="counter" ref={ref}>
       {prefix}
-      {value}
+      {formatNumber(value)}
     </span>
   );
 }

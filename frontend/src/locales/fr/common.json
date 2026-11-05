@@ -36,7 +36,16 @@
     "locations": "Cotonou",
     "joinUs": "Rejoignez-nous",
     "privacyPolicy": "Politique de confidentialité",
-    "copyright": "COPYRIGHT © ZENER 2026"
+    "copyright": "COPYRIGHT © ZENER 2026",
+    "about": "Société d'énergies : gasoil, super, Jet A1, fuel oil, gaz butane, propane, hydrogène, CNG, lubrifiants, bitume… mais aussi énergie électrique, solaire et éolienne.",
+    "products": "Produits",
+    "services": "Services",
+    "information": "Informations",
+    "businessSolutions": "Solutions entreprises",
+    "shop": "Boutique en ligne",
+    "follow": "Suivez-nous",
+    "rights": "Tous droits réservés.",
+    "website": "Site du groupe"
   },
   "search": {
     "placeholder": "Rechercher une actualité, un produit...",
@@ -55,7 +64,12 @@
     "welcome": "Bonjour 👋 Comment pouvons-nous vous aider aujourd'hui ?",
     "placeholder": "Écrivez votre message...",
     "inputLabel": "Votre message",
-    "send": "Envoyer"
+    "send": "Envoyer",
+    "subtitle": "Assistant virtuel · répond instantanément",
+    "typing": "L'assistant écrit…",
+    "restart": "Nouvelle conversation",
+    "you": "Vous",
+    "bot": "Assistant ZENER"
   },
   "shareButtons": {
     "label": "Partager :",
@@ -84,5 +98,11 @@
     "submitError": "L'inscription a échoué. Merci de réessayer.",
     "consentPrefix": "J'accepte que mes données soient utilisées conformément à la",
     "privacyPolicy": "politique de confidentialité"
+  },
+  "topbar": {
+    "clientSpace": "Espace client"
+  },
+  "breadcrumb": {
+    "label": "Fil d'Ariane"
   }
 }

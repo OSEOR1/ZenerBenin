@@ -1,0 +1,74 @@
+{
+  "hero": {
+    "badge": "ZENCARD",
+    "title": "O cartão que simplifica as suas compras de combustível"
+  },
+  "benefits": {
+    "heading": "Porquê escolher o ZenCard?",
+    "imageAlt": "ZenCard ZENER",
+    "cards": {
+      "speed": {
+        "title": "Pagamento rápido",
+        "text": "Ganhe tempo em cada passagem pelo posto."
+      },
+      "security": {
+        "title": "Seguro",
+        "text": "Uma solução fiável para as suas transações."
+      },
+      "tracking": {
+        "title": "Acompanhamento fácil",
+        "text": "Mantenha o controlo das suas despesas de combustível."
+      },
+      "accepted": {
+        "title": "Aceite em toda a rede",
+        "text": "Utilizável na rede de postos ZENER."
+      }
+    }
+  },
+  "steps": {
+    "heading": "Como obter o seu ZenCard?",
+    "items": {
+      "form": {
+        "title": "Preencha o formulário",
+        "text": "Bastam algumas informações."
+      },
+      "validation": {
+        "title": "Validação",
+        "text": "A nossa equipa trata o seu pedido."
+      },
+      "pickup": {
+        "title": "Levante o seu cartão",
+        "text": "O seu ZenCard está pronto a ser utilizado."
+      }
+    }
+  },
+  "form": {
+    "heading": "Pedido de ZenCard",
+    "successMessage": "O seu pedido foi enviado. A nossa equipa entrará em contacto consigo em breve.",
+    "labels": {
+      "fullName": "Nome completo",
+      "phone": "Telefone",
+      "email": "E-mail",
+      "city": "Cidade",
+      "type": "Tipo de pedido",
+      "station": "Posto de levantamento",
+      "idPhoto": "Fotografia do documento de identidade"
+    },
+    "typeOptions": {
+      "select": "Selecionar",
+      "individual": "Particular",
+      "business": "Empresa"
+    },
+    "stationPlaceholder": "Escolher um posto",
+    "submitCta": "Enviar o meu pedido"
+  },
+  "faq": {
+    "heading": "Perguntas frequentes",
+    "moreLink": "Ver todas as perguntas frequentes →"
+  },
+  "cta": {
+    "title": "Junte-se aos utilizadores ZenCard",
+    "text": "Uma solução moderna pensada para facilitar a sua mobilidade.",
+    "button": "Pedir agora"
+  }
+}

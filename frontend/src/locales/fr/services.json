@@ -55,5 +55,25 @@
     "title": "Besoin d'une solution énergétique ?",
     "text": "Nos équipes sont à votre disposition.",
     "button": "Nous contacter"
+  },
+  "energies": {
+    "eyebrow": "Société d'énergies",
+    "title": "Toutes les énergies, un seul partenaire",
+    "text": "Des carburants classiques aux énergies renouvelables, ZENER couvre l'ensemble des besoins énergétiques des particuliers, des entreprises et des institutions.",
+    "items": [
+      "Gasoil",
+      "Super",
+      "Jet A1",
+      "Fuel oil",
+      "Gaz butane",
+      "Propane",
+      "Hydrogène",
+      "CNG",
+      "Lubrifiants",
+      "Bitume",
+      "Énergie électrique",
+      "Énergie solaire",
+      "Énergie éolienne"
+    ]
   }
 }

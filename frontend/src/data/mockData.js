@@ -15,10 +15,10 @@
 export const offres = [
   {
     id: 1,
-    titre: { fr: 'Responsable Commercial', en: 'Sales Manager' },
+    titre: { fr: 'Responsable Commercial', en: 'Sales Manager', pt: "Responsável Comercial" },
     ville: 'Cotonou',
-    type_contrat: { fr: 'CDI', en: 'Permanent contract' },
-    departement: { fr: 'Direction Commerciale', en: 'Sales Department' },
+    type_contrat: { fr: 'CDI', en: 'Permanent contract', pt: "Contrato sem termo" },
+    departement: { fr: 'Direction Commerciale', en: 'Sales Department', pt: "Direção Comercial" },
     date_limite: '2026-09-30',
     created_at: '2026-07-01',
     actif: true,
@@ -30,6 +30,7 @@ export const offres = [
       en:
         "ZENER is looking for a Sales Manager to drive the commercial development of its " +
         "network of service stations and strengthen relationships with strategic partners.",
+      pt: "A ZENER procura um(a) Responsável Comercial para conduzir o desenvolvimento comercial da sua rede de postos de abastecimento e reforçar as relações com os parceiros estratégicos.",
     },
     missions: {
       fr:
@@ -42,6 +43,7 @@ export const offres = [
         "Negotiate distribution agreements with partners.\n" +
         "Track the sales targets of the station network.\n" +
         "Manage a team of field sales representatives.",
+      pt: "Desenvolver a carteira de clientes profissionais.\nNegociar os acordos de distribuição com os parceiros.\nAcompanhar os objetivos comerciais da rede de postos.\nGerir uma equipa de comerciais de terreno.",
     },
     profil: {
       fr:
@@ -54,14 +56,15 @@ export const offres = [
         "At least 5 years of experience in a similar sales role.\n" +
         "Excellent negotiation and interpersonal skills.\n" +
         "Driving license required.",
+      pt: "Mestrado em comércio ou gestão.\nMínimo de 5 anos de experiência numa função comercial semelhante.\nExcelente capacidade de negociação e de relacionamento.\nCarta de condução obrigatória.",
     },
   },
   {
     id: 2,
-    titre: { fr: 'Technicien Maintenance Stations', en: 'Station Maintenance Technician' },
+    titre: { fr: 'Technicien Maintenance Stations', en: 'Station Maintenance Technician', pt: "Técnico de Manutenção de Postos" },
     ville: 'Cotonou',
-    type_contrat: { fr: 'CDD', en: 'Fixed-term contract' },
-    departement: { fr: 'Exploitation', en: 'Operations' },
+    type_contrat: { fr: 'CDD', en: 'Fixed-term contract', pt: "Contrato a termo" },
+    departement: { fr: 'Exploitation', en: 'Operations', pt: "Exploração" },
     date_limite: '2026-08-15',
     created_at: '2026-06-20',
     actif: true,
@@ -72,6 +75,7 @@ export const offres = [
       en:
         "Reporting to the operations manager, you will handle preventive and corrective " +
         "maintenance of equipment at our service stations in the region.",
+      pt: "Sob a responsabilidade do chefe de exploração, assegura a manutenção preventiva e corretiva dos equipamentos dos nossos postos de abastecimento da região.",
     },
     missions: {
       fr:
@@ -82,6 +86,7 @@ export const offres = [
         "Maintain pumps and tanks.\n" +
         "Diagnose and repair technical faults.\n" +
         "Ensure compliance with QHSE safety standards.",
+      pt: "Assegurar a manutenção das bombas e dos depósitos.\nDiagnosticar e reparar as avarias técnicas.\nZelar pelo cumprimento das normas de segurança QHSE.",
     },
     profil: {
       fr:
@@ -92,14 +97,15 @@ export const offres = [
         "Technical degree (electromechanical or equivalent).\n" +
         "2 years of experience in industrial maintenance.\n" +
         "Willingness to travel regionally.",
+      pt: "Formação técnica (curso técnico superior em eletromecânica ou equivalente).\n2 anos de experiência em manutenção industrial.\nDisponibilidade para deslocações regionais.",
     },
   },
   {
     id: 3,
-    titre: { fr: 'Chargé(e) de Clientèle ZenCard', en: 'ZenCard Customer Advisor' },
+    titre: { fr: 'Chargé(e) de Clientèle ZenCard', en: 'ZenCard Customer Advisor', pt: "Gestor(a) de Clientes ZenCard" },
     ville: 'Cotonou',
-    type_contrat: { fr: 'Stage', en: 'Internship' },
-    departement: { fr: 'Relation Client', en: 'Customer Relations' },
+    type_contrat: { fr: 'Stage', en: 'Internship', pt: "Estágio" },
+    departement: { fr: 'Relation Client', en: 'Customer Relations', pt: "Relação com o Cliente" },
     date_limite: null,
     created_at: '2026-07-10',
     actif: true,
@@ -110,6 +116,7 @@ export const offres = [
       en:
         "Join the ZenCard team to support individuals and businesses with sign-up and " +
         "follow-up for their fuel payment card.",
+      pt: "Junte-se à equipa ZenCard para acompanhar particulares e empresas nos seus processos de adesão e de acompanhamento do seu cartão de pagamento de combustível.",
     },
     missions: {
       fr:
@@ -120,6 +127,7 @@ export const offres = [
         "Process ZenCard sign-up requests.\n" +
         "Respond to customer requests by phone and email.\n" +
         "Contribute to improving the customer journey.",
+      pt: "Tratar os pedidos de adesão ZenCard.\nResponder às solicitações dos clientes por telefone e e-mail.\nParticipar na melhoria do percurso do cliente.",
     },
     profil: {
       fr:
@@ -128,6 +136,7 @@ export const offres = [
       en:
         "Final-year student (business, communication).\n" +
         "Good writing skills and customer-service mindset.",
+      pt: "Estudante do último ano (comércio, comunicação).\nBoa capacidade de redação e sentido de serviço ao cliente.",
     },
   },
 ];
@@ -135,8 +144,8 @@ export const offres = [
 export const actualites = [
   {
     id: 1,
-    titre: { fr: 'ZENER renforce son réseau de stations-services', en: 'ZENER expands its network of service stations' },
-    categorie: { fr: 'Entreprise', en: 'Company' },
+    titre: { fr: 'ZENER renforce son réseau de stations-services', en: 'ZENER expands its network of service stations', pt: "A ZENER reforça a sua rede de postos de abastecimento" },
+    categorie: { fr: 'Entreprise', en: 'Company', pt: "Empresa" },
     created_at: '2026-06-28',
     image: '/images/station-banner.png',
     contenu: {
@@ -150,12 +159,13 @@ export const actualites = [
         "stations, strengthening its proximity to individuals and businesses across " +
         "Benin. This new investment phase is part of the group's sustainable development " +
         "strategy.",
+      pt: "A ZENER Benim prossegue a expansão da sua rede com a abertura de novos postos de abastecimento, reforçando assim a sua proximidade com particulares e empresas em todo o território beninense. Esta nova fase de investimento inscreve-se na estratégia de desenvolvimento sustentável do grupo.",
     },
   },
   {
     id: 2,
-    titre: { fr: 'Politique QHSE : notre engagement au quotidien', en: 'QHSE Policy: our daily commitment' },
-    categorie: { fr: 'QHSE', en: 'QHSE' },
+    titre: { fr: 'Politique QHSE : notre engagement au quotidien', en: 'QHSE Policy: our daily commitment', pt: "Política QHSE: o nosso compromisso diário" },
+    categorie: { fr: 'QHSE', en: 'QHSE', pt: "QHSE" },
     created_at: '2026-05-28',
     image: '/images/qualite2.jpg',
     contenu: {
@@ -167,12 +177,13 @@ export const actualites = [
         "Every day, we bring energy to Benin, and we are committed to doing so in strict " +
         "compliance with quality, health, safety and environmental standards. Our QHSE " +
         "policy guides every one of our actions.",
+      pt: "Todos os dias, levamos energia ao Benim e comprometemo-nos a fazê-lo no mais estrito respeito pelas normas de qualidade, higiene, segurança e ambiente. A nossa política QHSE orienta cada uma das nossas ações.",
     },
   },
   {
     id: 3,
-    titre: { fr: 'ZenCard : déjà plus de 5000 utilisateurs satisfaits', en: 'ZenCard: already over 5,000 satisfied users' },
-    categorie: { fr: 'ZenCard', en: 'ZenCard' },
+    titre: { fr: 'ZenCard : déjà plus de 5000 utilisateurs satisfaits', en: 'ZenCard: already over 5,000 satisfied users', pt: "ZenCard: já mais de 5000 utilizadores satisfeitos" },
+    categorie: { fr: 'ZenCard', en: 'ZenCard', pt: "ZenCard" },
     created_at: '2026-05-10',
     image: '/images/zencard_product.jpg',
     contenu: {
@@ -184,25 +195,83 @@ export const actualites = [
         "The ZenCard keeps growing in popularity among individuals and businesses in " +
         "Benin, making fuel expense management simpler every day thanks to fast, secure " +
         "payment across the entire ZENER network.",
+      pt: "O cartão ZenCard continua a ter sucesso junto de particulares e empresas beninenses, simplificando cada dia um pouco mais a gestão das despesas de combustível graças a um pagamento rápido e seguro em toda a rede ZENER.",
+    },
+  },
+  // Visuels publiés par Zener Bénin (affiches carrées : `poster: true` pour
+  // les afficher en entier plutôt que recadrés).
+  {
+    id: 4,
+    titre: {
+      fr: 'Pâques : Zener Bénin vous souhaite une joyeuse fête',
+      en: 'Easter: Zener Benin wishes you a happy celebration',
+      pt: 'Páscoa: a Zener Benim deseja-lhe uma feliz celebração',
+    },
+    categorie: { fr: 'Vœux', en: 'Greetings', pt: 'Votos' },
+    created_at: '2026-04-05',
+    image: '/images/news/zener-paques-2026.jpg',
+    poster: true,
+    contenu: {
+      fr:
+        "À l'occasion de la fête de Pâques, toute l'équipe de Zener Bénin vous souhaite une " +
+        "joyeuse fête, à vous et à vos proches.\n" +
+        "Nos équipes restent à votre service au siège de Cotonou (Carré 426, Quartier Gbenan) " +
+        "et au 01 92 35 00 00. Nous vous apportons l'énergie.",
+      en:
+        "On the occasion of Easter, the whole Zener Benin team wishes you and your loved ones " +
+        "a happy celebration.\n" +
+        "Our teams remain at your service at the Cotonou head office (Carré 426, Quartier Gbenan) " +
+        "and on 01 92 35 00 00. We bring you energy.",
+      pt:
+        "Por ocasião da Páscoa, toda a equipa da Zener Benim deseja-lhe, a si e aos seus, " +
+        "uma feliz celebração.\n" +
+        "As nossas equipas continuam ao seu dispor na sede de Cotonou (Carré 426, Quartier Gbenan) " +
+        "e pelo 01 92 35 00 00. Levamos-lhe a energia.",
+    },
+  },
+  {
+    id: 5,
+    titre: {
+      fr: "Bon début du mois d'avril",
+      en: 'Have a great start to April',
+      pt: 'Bom início do mês de abril',
+    },
+    categorie: { fr: 'Vœux', en: 'Greetings', pt: 'Votos' },
+    created_at: '2026-04-01',
+    image: '/images/news/zener-avril-2026.jpg',
+    poster: true,
+    contenu: {
+      fr:
+        "Zener Bénin vous souhaite un excellent début de mois d'avril.\n" +
+        "Société d'énergies — gasoil, super, Jet A1, fuel oil, gaz butane, propane, hydrogène, " +
+        "CNG, lubrifiants, bitume, énergies électrique, solaire et éolienne — nous restons à vos " +
+        "côtés pour tous vos besoins énergétiques. Nous vous apportons l'énergie.",
+      en:
+        "Zener Benin wishes you an excellent start to April.\n" +
+        "As an energy company — diesel, super, Jet A1, fuel oil, butane, propane, hydrogen, CNG, " +
+        "lubricants, bitumen, electric, solar and wind energy — we remain by your side for all " +
+        "your energy needs. We bring you energy.",
+      pt:
+        "A Zener Benim deseja-lhe um excelente início do mês de abril.\n" +
+        "Empresa de energias — gasóleo, super, Jet A1, fuelóleo, gás butano, propano, hidrogénio, " +
+        "GNC, lubrificantes, betume, energia elétrica, solar e eólica — continuamos ao seu lado " +
+        "para todas as suas necessidades energéticas. Levamos-lhe a energia.",
     },
   },
 ];
 
-// Gamme Enora.bj (Zener Bénin) — mêmes 5 formats que sur la plaquette
-// produit du client (3 / 6 / 12,5 / 25 / 50 kg). Seules 2 vraies photos
-// de bouteilles Enora (vertes) sont disponibles ; elles sont réutilisées
-// pour les 5 tailles en attendant les vraies photos enora.bj (jaunes) du
-// client — volontairement PAS les anciennes photos bleues "Sodigaz", qui
-// affichent un autre nom de marque écrit sur la bouteille. Prix du 3kg
-// estimé par extrapolation (pas de référence client) — à confirmer ; les
-// autres formats reprennent des prix déjà communiqués par le client pour
-// ce gabarit de bouteille.
+// Gamme Enora.bj (Zener Bénin) — 5 formats (3 / 6 / 12,5 / 25 / 50 kg).
+// Photos : vraies bouteilles jaunes enora.bj, découpées depuis le visuel
+// officiel fourni par le client (public/images/enora/, bannière complète :
+// enora-gamme.jpg). Prix du 3kg estimé par extrapolation (pas de référence
+// client) — à confirmer ; les autres formats reprennent les prix déjà
+// communiqués par le client.
 export const boutiqueProducts = [
-  { id: 1, name: 'Enora 3Kg', price: '9 900 FCFA', image: '/images/gaz/enora-6kg.jpg', category: 'gas' },
-  { id: 2, name: 'Enora 6Kg', price: '19 750 FCFA', image: '/images/gaz/enora-6kg.jpg', category: 'gas' },
-  { id: 3, name: 'Enora 12,5Kg', price: '34 875 FCFA', image: '/images/gaz/enora-gaz-consigne-125kg.jpg', category: 'gas' },
-  { id: 4, name: 'Enora 25Kg', price: '67 250 FCFA', image: '/images/gaz/enora-gaz-consigne-125kg.jpg', category: 'gas' },
-  { id: 5, name: 'Enora 50Kg', price: '104 500 FCFA', image: '/images/gaz/enora-gaz-consigne-125kg.jpg', category: 'gas' },
+  { id: 1, name: 'Enora 3Kg', price: '9 900 FCFA', image: '/images/enora/enora-3kg.jpg', category: 'gas' },
+  { id: 2, name: 'Enora 6Kg', price: '19 750 FCFA', image: '/images/enora/enora-6kg.jpg', category: 'gas' },
+  { id: 3, name: 'Enora 12,5Kg', price: '34 875 FCFA', image: '/images/enora/enora-12-5kg.jpg', category: 'gas' },
+  { id: 4, name: 'Enora 25Kg', price: '67 250 FCFA', image: '/images/enora/enora-25kg.jpg', category: 'gas' },
+  { id: 5, name: 'Enora 50Kg', price: '104 500 FCFA', image: '/images/enora/enora-50kg.jpg', category: 'gas' },
 ];
 
 export const testimonials = [
@@ -216,9 +285,10 @@ export const testimonials = [
         "We have worked with ZENER for several years to supply our vehicle fleet. The " +
         "quality of service, product availability and professionalism of the teams " +
         "perfectly meet our expectations.",
+      pt: "Trabalhamos com a ZENER há vários anos para o abastecimento da nossa frota de veículos. A qualidade do serviço, a disponibilidade dos produtos e o profissionalismo das equipas correspondem perfeitamente às nossas expectativas.",
     },
     name: 'KOMADAN Josué',
-    role: { fr: 'CEO JOSUE THE DESIGNER', en: 'CEO JOSUE THE DESIGNER' },
+    role: { fr: 'CEO JOSUE THE DESIGNER', en: 'CEO JOSUE THE DESIGNER', pt: "CEO JOSUE THE DESIGNER" },
     image: '/images/testimonial.jpg',
   },
   {
@@ -229,18 +299,20 @@ export const testimonials = [
       en:
         "The professionalism of the teams and the availability of products give us " +
         "complete satisfaction.",
+      pt: "O profissionalismo das equipas e a disponibilidade dos produtos deixam-nos totalmente satisfeitos.",
     },
     name: 'AKAKPO Mensah',
-    role: { fr: 'DIRECTEUR GENERAL', en: 'CHIEF EXECUTIVE OFFICER' },
+    role: { fr: 'DIRECTEUR GENERAL', en: 'CHIEF EXECUTIVE OFFICER', pt: "DIRETOR-GERAL" },
     image: '/images/testimonial2.png',
   },
   {
     text: {
       fr: "Un partenaire fiable qui accompagne efficacement notre développement.",
       en: "A reliable partner that effectively supports our growth.",
+      pt: "Um parceiro fiável que acompanha eficazmente o nosso desenvolvimento.",
     },
     name: 'KOFFI Mawuli',
-    role: { fr: 'RESPONSABLE OPERATIONS', en: 'OPERATIONS MANAGER' },
+    role: { fr: 'RESPONSABLE OPERATIONS', en: 'OPERATIONS MANAGER', pt: "RESPONSÁVEL DE OPERAÇÕES" },
     image: '/images/testimonial3.png',
   },
 ];

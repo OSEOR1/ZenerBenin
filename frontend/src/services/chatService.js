@@ -1,45 +1,25 @@
 /**
  * Service de chat isolé du composant UI : c'est le seul endroit à modifier
- * pour brancher un vrai backend de conversation plus tard.
+ * pour brancher plus tard un backend de conversation (ex. API Claude) à la
+ * place du moteur local. Le composant ChatWidget n'a pas à changer tant que
+ * sendMessage renvoie une Promise<{ text, links?, actions?, suggestions? }>.
  */
-
-const canned = {
-  fr: [
-    "Merci pour votre message ! Un conseiller ZENER reviendra vers vous rapidement.",
-    "Bonne question — vous trouverez plus de détails sur nos pages Services ou ZenCard.",
-    "Je note votre demande. En attendant, n'hésitez pas à consulter notre FAQ.",
-  ],
-  en: [
-    "Thank you for your message! A ZENER advisor will get back to you shortly.",
-    "Good question — you'll find more details on our Services or ZenCard pages.",
-    "I've noted your request. In the meantime, feel free to check our FAQ.",
-  ],
-};
-
-const quickQuestions = {
-  fr: [
-    'Comment obtenir ma ZenCard ?',
-    'Où se trouve la station la plus proche ?',
-    'Comment vous contacter ?',
-  ],
-  en: [
-    'How do I get my ZenCard?',
-    'Where is the nearest station?',
-    'How can I contact you?',
-  ],
-};
+import { answer, welcomeSuggestions } from './assistant.js';
 
 export function getQuickQuestions(lang) {
-  return quickQuestions[lang] ?? quickQuestions.fr;
+  return welcomeSuggestions(lang);
 }
 
-// TODO: remplacer par un vrai appel API (backend de conversation / LLM)
-// une fois le service branché. La signature (Promise<string>) doit rester
-// la même pour ne pas avoir à toucher au composant ChatWidget.
-export function sendMessage(text, lang) {
-  const replies = canned[lang] ?? canned.fr;
+/**
+ * @param {string} text  message du visiteur
+ * @param {string} lang  langue active du site
+ * @param {{ cartCount?: number }} ctx  contexte utile (ex. panier)
+ */
+export function sendMessage(text, lang, ctx = {}) {
+  const reply = answer(text, lang, ctx);
+  // petit délai pour un rendu naturel (indicateur « en train d'écrire »)
+  const delay = Math.min(900, 350 + reply.text.length * 2);
   return new Promise((resolve) => {
-    const reply = replies[Math.floor(Math.random() * replies.length)];
-    setTimeout(() => resolve(reply), 600);
+    setTimeout(() => resolve(reply), delay);
   });
 }

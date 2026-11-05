@@ -55,5 +55,25 @@
     "title": "Need an energy solution?",
     "text": "Our teams are ready to assist you.",
     "button": "Contact us"
+  },
+  "energies": {
+    "eyebrow": "Energy company",
+    "title": "Every energy, one partner",
+    "text": "From conventional fuels to renewable energy, ZENER covers all the energy needs of individuals, businesses and institutions.",
+    "items": [
+      "Diesel",
+      "Super",
+      "Jet A1",
+      "Fuel oil",
+      "Butane",
+      "Propane",
+      "Hydrogen",
+      "CNG",
+      "Lubricants",
+      "Bitumen",
+      "Electric power",
+      "Solar energy",
+      "Wind energy"
+    ]
   }
 }

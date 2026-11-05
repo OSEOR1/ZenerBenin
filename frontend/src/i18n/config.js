@@ -31,6 +31,21 @@ import cartFr from '../locales/fr/cart.json';
 import cartEn from '../locales/en/cart.json';
 import checkoutFr from '../locales/fr/checkout.json';
 import checkoutEn from '../locales/en/checkout.json';
+import commonPt from '../locales/pt/common.json';
+import homePt from '../locales/pt/home.json';
+import aboutPt from '../locales/pt/about.json';
+import servicesPt from '../locales/pt/services.json';
+import boutiquePt from '../locales/pt/boutique.json';
+import stationsPt from '../locales/pt/stations.json';
+import zencardPt from '../locales/pt/zencard.json';
+import newsPt from '../locales/pt/news.json';
+import faqPt from '../locales/pt/faq.json';
+import contactPt from '../locales/pt/contact.json';
+import careersPt from '../locales/pt/careers.json';
+import bonPlanPt from '../locales/pt/bonPlan.json';
+import confidentialitePt from '../locales/pt/confidentialite.json';
+import cartPt from '../locales/pt/cart.json';
+import checkoutPt from '../locales/pt/checkout.json';
 
 i18n
   .use(LanguageDetector)
@@ -75,11 +90,30 @@ i18n
           checkout: checkoutEn.checkout ?? checkoutEn,
         },
       },
+      pt: {
+        common: {
+          ...commonPt,
+          home: homePt.home ?? homePt,
+          about: aboutPt.about ?? aboutPt,
+          services: servicesPt.services ?? servicesPt,
+          boutique: boutiquePt.boutique ?? boutiquePt,
+          stations: stationsPt.stations ?? stationsPt,
+          zencard: zencardPt.zencard ?? zencardPt,
+          news: newsPt.news ?? newsPt,
+          faqPage: faqPt.faqPage ?? faqPt,
+          contact: contactPt.contact ?? contactPt,
+          careers: careersPt.careers ?? careersPt,
+          bonPlan: bonPlanPt.bonPlan ?? bonPlanPt,
+          confidentialite: confidentialitePt.confidentialite ?? confidentialitePt,
+          cart: cartPt.cart ?? cartPt,
+          checkout: checkoutPt.checkout ?? checkoutPt,
+        },
+      },
     },
     ns: ['common'],
     defaultNS: 'common',
     fallbackLng: 'fr',
-    supportedLngs: ['fr', 'en'],
+    supportedLngs: ['fr', 'en', 'pt'],
     detection: {
       order: ['localStorage', 'navigator'],
       lookupLocalStorage: 'zener_lang',

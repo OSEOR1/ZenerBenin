@@ -25,12 +25,14 @@ export const stations = [
     description: {
       fr: 'Siège de Zener Bénin SA, à Cotonou.',
       en: 'Zener Bénin SA head office, in Cotonou.',
+      pt: "Sede da Zener Bénin SA, em Cotonou.",
     },
     lat: 6.3677, // Cotonou (OpenStreetMap, échelle ville) — à affiner
     lng: 2.4253,
     services: {
       fr: 'Carburants, gaz, lubrifiants, services de proximité.',
       en: 'Fuel, gas, lubricants, neighborhood services.',
+      pt: "Combustíveis, gás, lubrificantes, serviços de proximidade.",
     },
   },
 ];

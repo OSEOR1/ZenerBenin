@@ -82,5 +82,90 @@
   "faq": {
     "sectionTitle": "Frequently asked questions",
     "cta": "See all frequently asked questions"
+  },
+  "slides": {
+    "energy": {
+      "eyebrow": "African energy group",
+      "title": "Energy at the heart",
+      "titleAccent": "of everyday life",
+      "text": "Fuel, gas, lubricants and services: ZENER supports individuals, businesses and institutions across Benin every day.",
+      "cta1": "Find a station",
+      "cta2": "Our solutions"
+    },
+    "zencard": {
+      "eyebrow": "ZenCard",
+      "title": "Pay for your fuel",
+      "titleAccent": "cash-free",
+      "text": "A top-up card to manage fuel spending, track your transactions and pay securely across the ZENER network.",
+      "cta1": "Discover ZenCard",
+      "cta2": "My client space"
+    },
+    "gas": {
+      "eyebrow": "Enora.bj gas",
+      "title": "Household gas",
+      "titleAccent": "delivered with trust",
+      "text": "Yellow Enora.bj cylinders from 3 to 50 kg, for homes, shops and professionals. Order online in a few clicks.",
+      "cta1": "Visit the shop",
+      "cta2": "Contact us"
+    },
+    "prev": "Previous slide",
+    "next": "Next slide",
+    "goTo": "Go to slide {{n}}"
+  },
+  "quick": {
+    "stations": {
+      "title": "Find a station",
+      "text": "Locate the nearest ZENER site and get directions."
+    },
+    "zencard": {
+      "title": "ZenCard",
+      "text": "Your top-up fuel card, for individuals and fleets."
+    },
+    "gas": {
+      "title": "Enora gas",
+      "text": "Cylinders from 3 to 50 kg available to order."
+    },
+    "business": {
+      "title": "Businesses",
+      "text": "Tailored energy solutions for your operations."
+    }
+  },
+  "about": {
+    "eyebrow": "About us",
+    "title": "An African energy group",
+    "titleAccent": "on the move",
+    "cta": "Learn more"
+  },
+  "solutions": {
+    "eyebrow": "What we do",
+    "cta": "All our services"
+  },
+  "network": {
+    "eyebrow": "Network",
+    "title": "ZENER Benin,",
+    "titleAccent": "by your side",
+    "text": "Based in Cotonou, we keep our products and services close at hand and always available, with the ambition of growing our network across the whole country.",
+    "cta": "Explore the network",
+    "hq": "Head office",
+    "hours": "Mon - Fri, 8:00 am - 5:00 pm"
+  },
+  "products": {
+    "eyebrow": "Shop",
+    "title": "Gas and accessories",
+    "order": "Order"
+  },
+  "newsBlock": {
+    "title": "News",
+    "seeAll": "See all",
+    "readMore": "Read more"
+  },
+  "careers": {
+    "eyebrow": "Careers",
+    "title": "Join the ZENER energy",
+    "text": "We are looking for committed talent to support our growth in Benin. Browse our openings or send a spontaneous application.",
+    "openings_one": "{{count}} open position",
+    "openings_other": "{{count}} open positions",
+    "none": "Spontaneous applications welcome",
+    "cta": "See openings"
   }
 }

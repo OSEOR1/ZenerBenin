@@ -1,0 +1,26 @@
+{
+  "hero": {
+    "badge": "LOJA ZENER",
+    "title": "Descubra a nossa loja",
+    "description": "Encontre uma seleção de produtos, equipamentos e acessórios propostos pela ZENER."
+  },
+  "categories": {
+    "all": "Tudo",
+    "fuel": "Combustível",
+    "gas": "Gás",
+    "lubricant": "Lubrificante",
+    "uncategorized": "Sem categoria"
+  },
+  "products": {
+    "filterAriaLabel": "Filtrar por categoria",
+    "error": "Ocorreu um erro ao carregar os produtos.",
+    "retry": "Tentar novamente",
+    "empty": "Nenhum produto disponível de momento.",
+    "emptyCategory": "Ainda não há produtos nesta categoria."
+  },
+  "cta": {
+    "title": "Precisa de informações?",
+    "text": "As nossas equipas estão à sua disposição para o aconselhar.",
+    "button": "Contacte-nos"
+  }
+}

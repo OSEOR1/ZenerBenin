@@ -1,0 +1,30 @@
+{
+  "hero": {
+    "badge": "ZENER BENIM",
+    "title": "Encontre-nos no Benim",
+    "text": "Consulte os nossos contactos, encontre a nossa sede e obtenha o seu itinerário num clique."
+  },
+  "map": {
+    "title": "Mapa",
+    "text": "Clique para consultar as nossas informações e obter o seu itinerário.",
+    "popupCta": "Ver o meu itinerário",
+    "ariaLabel": "Mapa da Zener Benim"
+  },
+  "list": {
+    "title": "A nossa sede"
+  },
+  "card": {
+    "call": "Ligar para o posto"
+  },
+  "cta": {
+    "title": "A Zener Benim está a crescer",
+    "text": "A ZENER prossegue o desenvolvimento da sua rede no Benim para aproximar os seus serviços dos particulares e das empresas em todo o território.",
+    "button": "Contacte-nos"
+  },
+  "detail": {
+    "notFoundTitle": "Posto não encontrado",
+    "backToStations": "Voltar aos postos",
+    "servicesTitle": "Serviços disponíveis",
+    "directionsCta": "Obter o meu itinerário"
+  }
+}

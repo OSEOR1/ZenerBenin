@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import NewsletterForm from './NewsletterForm.jsx';
+import './Footer.css';
 
 const SOCIAL_LINKS = [
   { icon: 'fa-facebook-f', href: 'https://www.facebook.com/zenertg?_rdc=1&_rdr', label: 'Facebook' },
@@ -12,128 +13,115 @@ const SOCIAL_LINKS = [
 
 function Footer() {
   const { t } = useTranslation();
+  const phone = t('contact.info.phone.value');
+  const email = t('contact.info.email.value');
+
+  const columns = [
+    {
+      title: t('footer.products'),
+      links: [
+        { to: '/services', label: t('footer.fuels') },
+        { to: '/boutique', label: t('footer.gas') },
+        { to: '/services', label: t('footer.lubricants') },
+        { to: '/zencard', label: t('nav.zencard') },
+      ],
+    },
+    {
+      title: t('footer.services'),
+      links: [
+        { to: '/stations', label: t('footer.gasStations') },
+        { to: '/services', label: t('footer.businessSolutions') },
+        { to: '/boutique', label: t('footer.shop') },
+        { to: '/bon_plan', label: t('nav.bonPlan') },
+        { to: '/portail-client/connexion', label: t('footer.clientPortal') },
+      ],
+    },
+    {
+      title: t('footer.information'),
+      links: [
+        { to: '/a-propos', label: t('nav.about') },
+        { to: '/actualites', label: t('nav.news') },
+        { to: '/carrieres', label: t('nav.careers') },
+        { to: '/faq', label: t('nav.faq') },
+        { to: '/contact', label: t('nav.contactCta') },
+      ],
+    },
+  ];
 
   return (
-    <footer className="zener-footer">
-      <div className="footer-top">
-        <div className="container">
-          <div className="footer-grid">
-            <div className="footer-brand">
-              <img src="/images/logo.png" alt="ZENER" />
+    <footer className="zf-footer">
+      <div className="zn-wrap">
+        <div className="zf-newsletter">
+          <NewsletterForm />
+        </div>
 
-              <h3>{t('footer.tagline')}</h3>
+        <div className="zf-grid">
+          <div className="zf-brand">
+            <Link to="/" className="zf-logo" aria-label="ZENER">
+              <img src="/images/logo.png" alt="ZENER" loading="lazy" />
+            </Link>
 
-              <NewsletterForm />
-            </div>
+            <p className="zf-tagline">{t('footer.tagline')}</p>
+            <p>{t('footer.about')}</p>
 
-            <div className="footer-column">
-              <h4>{t('footer.quickLinks')}</h4>
+            <ul className="zf-contact">
+              <li>
+                <i className="fa-solid fa-phone" aria-hidden="true"></i>
+                <a href={`tel:+229${phone.replace(/\s/g, '')}`}>{phone}</a>
+              </li>
+              <li>
+                <i className="fa-regular fa-envelope" aria-hidden="true"></i>
+                <a href={`mailto:${email}`}>{email}</a>
+              </li>
+              <li>
+                <i className="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <span>{t('contact.info.address.line1')}</span>
+              </li>
+              <li>
+                <i className="fa-solid fa-globe" aria-hidden="true"></i>
+                <a href="https://www.zener.tg" target="_blank" rel="noopener noreferrer">
+                  www.zener.tg <small>({t('footer.website')})</small>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {columns.map((col) => (
+            <div className="zf-col" key={col.title}>
+              <h4>{col.title}</h4>
               <ul>
-                <li>
-                  <Link to="/">{t('nav.home')}</Link>
-                </li>
-                <li>
-                  <Link to="/a-propos">{t('nav.about')}</Link>
-                </li>
-                <li>
-                  <Link to="/services">{t('nav.services')}</Link>
-                </li>
-                <li>
-                  <Link to="/actualites">{t('nav.news')}</Link>
-                </li>
-                <li>
-                  <Link to="/faq">{t('nav.faq')}</Link>
-                </li>
+                {col.links.map((link) => (
+                  <li key={link.label}>
+                    <Link to={link.to}>{link.label}</Link>
+                  </li>
+                ))}
               </ul>
             </div>
+          ))}
+        </div>
 
-            <div className="footer-column">
-              <h4>{t('footer.ourServices')}</h4>
-              <ul>
-                <li>
-                  <a href="#">{t('footer.fuels')}</a>
-                </li>
-                <li>
-                  <a href="#">{t('footer.gas')}</a>
-                </li>
-                <li>
-                  <a href="#">{t('footer.lubricants')}</a>
-                </li>
-                <li>
-                  <a href="#">{t('footer.gasStations')}</a>
-                </li>
-              </ul>
-            </div>
-
-            <div className="footer-column">
-              <h4>{t('footer.spaces')}</h4>
-              <ul>
-                <li>
-                  <Link to="/portail-client/connexion">{t('footer.clientPortal')}</Link>
-                </li>
-                <li>
-                  <Link to="/back-office/connexion">{t('footer.customerCare')}</Link>
-                </li>
-              </ul>
-            </div>
-
-            <div className="footer-column">
-              <h4>{t('footer.contact')}</h4>
-              <ul>
-                <li>
-                  <a href="#">{t('footer.phone')}</a>
-                </li>
-                <li>
-                  <a href="#">{t('footer.email')}</a>
-                </li>
-                <li>
-                  <a href="#">{t('footer.address')}</a>
-                </li>
-                <li>
-                  <a href="#">{t('footer.socialNetworks')}</a>
-                </li>
-              </ul>
-            </div>
+        <div className="zf-social-row">
+          <span>{t('footer.follow')}</span>
+          <div className="zf-socials">
+            {SOCIAL_LINKS.map((social) => (
+              <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.label}>
+                <i className={`fa-brands ${social.icon}`} aria-hidden="true"></i>
+              </a>
+            ))}
           </div>
         </div>
       </div>
 
-      <div className="footer-bottom">
-        <div className="container footer-bottom-inner">
-          <div className="footer-policies-row">
+      <div className="zf-bottom">
+        <div className="zn-wrap zf-bottom-inner">
+          <span>
+            © {new Date().getFullYear()} ZENER Bénin SA. {t('footer.rights')}
+          </span>
+          <nav className="zf-legal" aria-label={t('footer.information')}>
             <Link to="/news/2">{t('footer.qhse')}</Link>
-            <span className="footer-policies-sep">|</span>
             <Link to="/a-propos#politique-rse">{t('footer.rse')}</Link>
-            <span className="footer-policies-sep">|</span>
-            <span className="footer-locations">
-              <i className="fa-solid fa-location-dot"></i> {t('footer.locations')}
-            </span>
-          </div>
-
-          <div className="footer-join-row">
-            <span className="footer-join-label">{t('footer.joinUs')}</span>
-
-            <div className="footer-socials">
-              {SOCIAL_LINKS.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                >
-                  <i className={`fa-brands ${social.icon}`}></i>
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <div className="footer-legal-row">
-            <div className="footer-copyright">{t('footer.copyright')}</div>
-            <Link to="/confidentialite" className="footer-privacy-link">
-              {t('footer.privacyPolicy')}
-            </Link>
-          </div>
+            <Link to="/confidentialite">{t('footer.privacyPolicy')}</Link>
+          </nav>
         </div>
       </div>
     </footer>

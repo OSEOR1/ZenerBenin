@@ -1,5 +1,8 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import PageHero from '../components/PageHero.jsx';
+import StationsMap from '../components/StationsMap.jsx';
+import { stations } from '../data/stations.js';
 import './Contact.css';
 
 const initialForm = { nom: '', email: '', telephone: '', sujet: '', message: '' };
@@ -8,6 +11,9 @@ function Contact() {
   const { t } = useTranslation();
   const [form, setForm] = useState(initialForm);
   const [submitted, setSubmitted] = useState(false);
+
+  const phone = t('contact.info.phone.value');
+  const email = t('contact.info.email.value');
 
   const handleChange = (e) => {
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
@@ -26,170 +32,178 @@ function Contact() {
     }
   };
 
+  const infos = [
+    {
+      icon: 'fa-location-dot',
+      title: t('contact.info.address.title'),
+      lines: [t('contact.info.address.line1'), t('contact.info.address.line2')],
+    },
+    {
+      icon: 'fa-phone',
+      title: t('contact.info.phone.title'),
+      lines: [phone],
+      href: `tel:+229${phone.replace(/\s/g, '')}`,
+    },
+    {
+      icon: 'fa-envelope',
+      title: t('contact.info.email.title'),
+      lines: [email],
+      href: `mailto:${email}`,
+    },
+    {
+      icon: 'fa-clock',
+      title: t('contact.info.hours.title'),
+      lines: [t('contact.info.hours.days'), t('contact.info.hours.time')],
+    },
+  ];
+
   return (
     <div className="page-contact">
-      {/* HERO */}
-      <section className="contact-hero">
-        <div className="contact-overlay"></div>
+      <PageHero
+        image="/images/about-company.png"
+        eyebrow={t('contact.hero.badge')}
+        title={t('contact.hero.title')}
+        text={t('contact.hero.description')}
+        current={t('footer.contact')}
+      />
 
-        <div className="container">
-          <div className="contact-hero-content">
-            <span className="contact-badge">{t('contact.hero.badge')}</span>
-            <h1>{t('contact.hero.title')}</h1>
-            <p>{t('contact.hero.description')}</p>
+      {/* COORDONNÉES — remontent sur le bandeau */}
+      <section className="zp-section zp-overlap contact-infos-section">
+        <div className="zn-wrap">
+          <div className="contact-infos">
+            {infos.map((info) => {
+              const body = (
+                <>
+                  <span className="zp-card-icon">
+                    <i className={`fa-solid ${info.icon}`} aria-hidden="true"></i>
+                  </span>
+                  <h3>{info.title}</h3>
+                  {info.lines.map((line) => (
+                    <p key={line}>{line}</p>
+                  ))}
+                </>
+              );
+              return info.href ? (
+                <a className="zp-card contact-info" href={info.href} key={info.icon}>
+                  {body}
+                </a>
+              ) : (
+                <div className="zp-card contact-info" key={info.icon}>
+                  {body}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* INFOS */}
-      <section className="contact-info-section">
-        <div className="container">
-          <div className="contact-info-header">
-            <h2>{t('contact.info.header.title')}</h2>
-            <p>{t('contact.info.header.text')}</p>
-          </div>
-
-          <div className="contact-info-grid">
-            <div className="info-card">
-              <div className="info-icon">
-                <i className="fa-solid fa-location-dot"></i>
-              </div>
-              <h3>{t('contact.info.address.title')}</h3>
-              <p>
-                {t('contact.info.address.line1')}
-                <br />
-                {t('contact.info.address.line2')}
-              </p>
+      {/* FORMULAIRE + CARTE */}
+      <section className="zp-section contact-main-section">
+        <div className="zn-wrap contact-layout">
+          <div className="zp-panel">
+            <div className="zp-panel-head">
+              <span className="zn-eyebrow">{t('contact.info.header.title')}</span>
+              <h2 className="zn-h2">{t('contact.form.header.title')}</h2>
+              <p>{t('contact.form.header.text')}</p>
             </div>
 
-            <div className="info-card">
-              <div className="info-icon">
-                <i className="fa-solid fa-phone"></i>
+            {submitted && (
+              <div className="zp-alert" role="status">
+                <span className="zp-alert-icon">
+                  <i className="fa-solid fa-check" aria-hidden="true"></i>
+                </span>
+                <div>
+                  <strong>{t('contact.form.success.title')}</strong>
+                  <p>{t('contact.form.success.text')}</p>
+                </div>
               </div>
-              <h3>{t('contact.info.phone.title')}</h3>
-              <p>{t('contact.info.phone.value')}</p>
-            </div>
+            )}
 
-            <div className="info-card">
-              <div className="info-icon">
-                <i className="fa-solid fa-envelope"></i>
-              </div>
-              <h3>{t('contact.info.email.title')}</h3>
-              <p>{t('contact.info.email.value')}</p>
-            </div>
-
-            <div className="info-card">
-              <div className="info-icon">
-                <i className="fa-solid fa-clock"></i>
-              </div>
-              <h3>{t('contact.info.hours.title')}</h3>
-              <p>
-                {t('contact.info.hours.days')}
-                <br />
-                {t('contact.info.hours.time')}
-              </p>
-            </div>
-          </div>
-
-          {/* FORMULAIRE */}
-          <section className="contact-form-section">
-            <div className="container">
-              <div className="contact-form-wrapper">
-                <div className="contact-form-header">
-                  <h2>{t('contact.form.header.title')}</h2>
-                  <p>{t('contact.form.header.text')}</p>
+            <form onSubmit={handleSubmit}>
+              <div className="zp-form-grid">
+                <div className="zp-field">
+                  <label htmlFor="ct-nom">{t('contact.form.fields.name.label')}</label>
+                  <input
+                    id="ct-nom"
+                    type="text"
+                    name="nom"
+                    autoComplete="name"
+                    placeholder={t('contact.form.fields.name.placeholder')}
+                    value={form.nom}
+                    onChange={handleChange}
+                    required
+                  />
                 </div>
 
-                {submitted && (
-                  <div className="success-alert">
-                    <div className="success-icon">
-                      <i className="fa-solid fa-check"></i>
-                    </div>
+                <div className="zp-field">
+                  <label htmlFor="ct-email">{t('contact.form.fields.email.label')}</label>
+                  <input
+                    id="ct-email"
+                    type="email"
+                    name="email"
+                    autoComplete="email"
+                    placeholder={t('contact.form.fields.email.placeholder')}
+                    value={form.email}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
 
-                    <div>
-                      <h4>{t('contact.form.success.title')}</h4>
-                      <p>{t('contact.form.success.text')}</p>
-                    </div>
-                  </div>
-                )}
+                <div className="zp-field">
+                  <label htmlFor="ct-tel">{t('contact.form.fields.phone.label')}</label>
+                  <input
+                    id="ct-tel"
+                    type="tel"
+                    name="telephone"
+                    autoComplete="tel"
+                    placeholder={t('contact.form.fields.phone.placeholder')}
+                    value={form.telephone}
+                    onChange={handleChange}
+                  />
+                </div>
 
-                <form onSubmit={handleSubmit}>
-                  <div className="form-grid">
-                    <div className="form-group">
-                      <label>{t('contact.form.fields.name.label')}</label>
-                      <input
-                        type="text"
-                        name="nom"
-                        placeholder={t('contact.form.fields.name.placeholder')}
-                        value={form.nom}
-                        onChange={handleChange}
-                        required
-                      />
-                    </div>
+                <div className="zp-field">
+                  <label htmlFor="ct-sujet">{t('contact.form.fields.subject.label')}</label>
+                  <input
+                    id="ct-sujet"
+                    type="text"
+                    name="sujet"
+                    placeholder={t('contact.form.fields.subject.placeholder')}
+                    value={form.sujet}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
 
-                    <div className="form-group">
-                      <label>{t('contact.form.fields.email.label')}</label>
-                      <input
-                        type="email"
-                        name="email"
-                        placeholder={t('contact.form.fields.email.placeholder')}
-                        value={form.email}
-                        onChange={handleChange}
-                        required
-                      />
-                    </div>
-
-                    <div className="form-group">
-                      <label>{t('contact.form.fields.phone.label')}</label>
-                      <input
-                        type="text"
-                        name="telephone"
-                        placeholder={t('contact.form.fields.phone.placeholder')}
-                        value={form.telephone}
-                        onChange={handleChange}
-                      />
-                    </div>
-
-                    <div className="form-group">
-                      <label>{t('contact.form.fields.subject.label')}</label>
-                      <input
-                        type="text"
-                        name="sujet"
-                        placeholder={t('contact.form.fields.subject.placeholder')}
-                        value={form.sujet}
-                        onChange={handleChange}
-                        required
-                      />
-                    </div>
-
-                    <div className="form-group full">
-                      <label>{t('contact.form.fields.message.label')}</label>
-                      <textarea
-                        name="message"
-                        placeholder={t('contact.form.fields.message.placeholder')}
-                        value={form.message}
-                        onChange={handleChange}
-                        required
-                      ></textarea>
-                    </div>
-                  </div>
-
-                  <button type="submit" className="contact-btn">
-                    <i className="fa-solid fa-paper-plane"></i>
-                    {t('contact.form.submitCta')}
-                  </button>
-                </form>
+                <div className="zp-field zp-field--full">
+                  <label htmlFor="ct-message">{t('contact.form.fields.message.label')}</label>
+                  <textarea
+                    id="ct-message"
+                    name="message"
+                    placeholder={t('contact.form.fields.message.placeholder')}
+                    value={form.message}
+                    onChange={handleChange}
+                    required
+                  ></textarea>
+                </div>
               </div>
-            </div>
-          </section>
 
-          {/* CARTE */}
-          <section className="map-section">
-            <div className="container">
-              <h2>{t('contact.map.title')}</h2>
-              <div className="map-box">{t('contact.map.placeholder')}</div>
+              <div className="zp-form-actions">
+                <button type="submit" className="zn-btn zn-btn-primary">
+                  <i className="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                  {t('contact.form.submitCta')}
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <aside className="contact-map">
+            <h2 className="zp-h3">{t('contact.map.title')}</h2>
+            <p>{t('contact.info.header.text')}</p>
+            <div className="contact-map-frame">
+              <StationsMap stations={stations} />
             </div>
-          </section>
+          </aside>
         </div>
       </section>
     </div>

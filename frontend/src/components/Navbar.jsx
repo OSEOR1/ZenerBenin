@@ -11,20 +11,24 @@ function Navbar() {
   const { totalItems } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const searchTriggerRef = useRef(null);
   const location = useLocation();
 
   const NAV_LINKS = [
-    { to: '/', label: t('nav.home'), match: '/' },
-    { to: '/a-propos', label: t('nav.about'), match: '/a-propos' },
-    { to: '/services', label: t('nav.services'), match: '/services' },
-    { to: '/stations', label: t('nav.stations'), match: '/stations' },
-    { to: '/zencard', label: t('nav.zencard'), match: '/zencard' },
-    { to: '/actualites', label: t('nav.news'), match: '/actualites' },
-    { to: '/faq', label: t('nav.faq'), match: '/faq' },
-    { to: '/carrieres', label: t('nav.careers'), match: '/carrieres' },
-    { to: '/bon_plan', label: t('nav.bonPlan'), match: '/bon_plan' },
+    { to: '/', label: t('nav.home') },
+    { to: '/a-propos', label: t('nav.about') },
+    { to: '/services', label: t('nav.services') },
+    { to: '/stations', label: t('nav.stations') },
+    { to: '/zencard', label: t('nav.zencard') },
+    { to: '/boutique', label: t('footer.shop') },
+    { to: '/actualites', label: t('nav.news') },
+    { to: '/carrieres', label: t('nav.careers') },
+    { to: '/bon_plan', label: t('nav.bonPlan') },
   ];
+
+  const phone = t('contact.info.phone.value');
+  const email = t('contact.info.email.value');
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -34,90 +38,131 @@ function Navbar() {
 
   useEffect(() => {
     const onResize = () => {
-      if (window.innerWidth > 991) {
-        closeMenu();
-      }
+      if (window.innerWidth > 1180) closeMenu();
     };
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
     window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
-  const isActive = (match) => location.pathname === match;
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [menuOpen]);
+
+  const isActive = (to) => (to === '/' ? location.pathname === '/' : location.pathname.startsWith(to));
 
   return (
-    <header className="main-header">
-      <div className="header-container">
-        <Link to="/" className="logo">
-          <img src="/images/logo.png" alt="ZENER" />
-        </Link>
-
-        <nav className={`nav-menu${menuOpen ? ' active' : ''}`} id="navMenu">
-          <ul className="nav-links">
-            {NAV_LINKS.map((link) => (
-              <li key={link.to}>
-                <Link to={link.to} className={isActive(link.match) ? 'active' : ''}>
-                  {link.label}
-                </Link>
-              </li>
-            ))}
+    <header className={`zn-header${scrolled ? ' is-scrolled' : ''}`}>
+      <div className="zn-topbar">
+        <div className="zn-wrap zn-topbar-inner">
+          <ul className="zn-topbar-info">
+            <li>
+              <a href={`tel:+229${phone.replace(/\s/g, '')}`}>
+                <i className="fa-solid fa-phone" aria-hidden="true"></i>
+                {phone}
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${email}`}>
+                <i className="fa-regular fa-envelope" aria-hidden="true"></i>
+                {email}
+              </a>
+            </li>
+            <li className="zn-topbar-loc">
+              <i className="fa-solid fa-location-dot" aria-hidden="true"></i>
+              {t('footer.locations')}, Bénin
+            </li>
           </ul>
-        </nav>
 
-        <div className="header-actions">
-          <button
-            type="button"
-            className="cart-btn"
-            aria-label={t('nav.search')}
-            title={t('nav.search')}
-            ref={searchTriggerRef}
-            onClick={() => setSearchOpen(true)}
-          >
-            <i className="fa-solid fa-magnifying-glass"></i>
-          </button>
-
-          <Link to="/portail-client/connexion" className="cart-btn" aria-label={t('nav.clientSpace')} title={t('nav.clientSpace')}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-              <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Z"></path>
-              <path d="M4 20.5c1.5-3.6 4.8-5.5 8-5.5s6.5 1.9 8 5.5"></path>
-            </svg>
-          </Link>
-
-          <Link to="/panier" className="cart-btn" aria-label={t('nav.cart')} title={t('nav.cart')}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-              <path d="M6 2L3 6V20H21V6L18 2H6Z"></path>
-              <path d="M3 6H21"></path>
-              <path d="M16 10C16 12.2 14.2 14 12 14C9.8 14 8 12.2 8 10"></path>
-            </svg>
-            <span className="cart-count">{totalItems}</span>
-          </Link>
-
-          <Link to="/contact" className="nav-contact-btn">
-            {t('nav.contactCta')}
-          </Link>
-
-          <LanguageSwitcher />
-
-          <button
-            type="button"
-            className={`burger${menuOpen ? ' active' : ''}`}
-            id="navBurger"
-            aria-label={t('nav.openMenu')}
-            aria-controls="navMenu"
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
+          <div className="zn-topbar-actions">
+            <Link to="/portail-client/connexion" className="zn-topbar-link">
+              <i className="fa-regular fa-user" aria-hidden="true"></i>
+              {t('topbar.clientSpace')}
+            </Link>
+            <LanguageSwitcher />
+          </div>
         </div>
       </div>
 
-      <div
-        className={`nav-overlay${menuOpen ? ' active' : ''}`}
-        id="navOverlay"
-        onClick={closeMenu}
-      ></div>
+      <div className="zn-mainbar">
+        <div className="zn-wrap zn-mainbar-inner">
+          <Link to="/" className="zn-logo" aria-label="ZENER">
+            <img src="/images/logo.png" alt="ZENER" />
+          </Link>
+
+          <nav className={`zn-nav${menuOpen ? ' is-open' : ''}`} id="znNav" aria-label="Navigation principale">
+            <ul>
+              {NAV_LINKS.map((link) => (
+                <li key={link.to}>
+                  <Link
+                    to={link.to}
+                    className={isActive(link.to) ? 'is-active' : ''}
+                    aria-current={isActive(link.to) ? 'page' : undefined}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <div className="zn-nav-mobile-extra">
+              <Link to="/contact" className="zn-btn zn-btn-primary">
+                {t('nav.contactCta')}
+              </Link>
+              <Link to="/portail-client/connexion" className="zn-btn zn-btn-ghost">
+                {t('topbar.clientSpace')}
+              </Link>
+              <LanguageSwitcher />
+            </div>
+          </nav>
+
+          <div className="zn-actions">
+            <button
+              type="button"
+              className="zn-icon-btn"
+              aria-label={t('nav.search')}
+              title={t('nav.search')}
+              ref={searchTriggerRef}
+              onClick={() => setSearchOpen(true)}
+            >
+              <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            </button>
+
+            <Link to="/panier" className="zn-icon-btn" aria-label={t('nav.cart')} title={t('nav.cart')}>
+              <i className="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+              {totalItems > 0 && <span className="zn-badge">{totalItems}</span>}
+            </Link>
+
+            <Link to="/contact" className="zn-btn zn-btn-primary zn-cta">
+              {t('nav.contactCta')}
+              <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </Link>
+
+            <button
+              type="button"
+              className={`zn-burger${menuOpen ? ' is-open' : ''}`}
+              aria-label={t('nav.openMenu')}
+              aria-controls="znNav"
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div className={`zn-nav-overlay${menuOpen ? ' is-open' : ''}`} onClick={closeMenu} aria-hidden="true"></div>
 
       <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} triggerRef={searchTriggerRef} />
     </header>

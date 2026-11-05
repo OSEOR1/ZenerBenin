@@ -82,5 +82,90 @@
   "faq": {
     "sectionTitle": "Questions fréquentes",
     "cta": "Voir toutes les questions fréquentes"
+  },
+  "slides": {
+    "energy": {
+      "eyebrow": "Groupe énergétique africain",
+      "title": "L'énergie au cœur",
+      "titleAccent": "de vos usages",
+      "text": "Carburants, gaz, lubrifiants et services : ZENER accompagne au quotidien les particuliers, les entreprises et les institutions au Bénin.",
+      "cta1": "Trouver une station",
+      "cta2": "Nos solutions"
+    },
+    "zencard": {
+      "eyebrow": "ZenCard",
+      "title": "Payez votre carburant",
+      "titleAccent": "sans espèces",
+      "text": "Une carte rechargeable pour piloter vos dépenses carburant, suivre vos transactions et payer en toute sécurité dans le réseau ZENER.",
+      "cta1": "Découvrir la ZenCard",
+      "cta2": "Mon espace client"
+    },
+    "gas": {
+      "eyebrow": "Gaz Enora.bj",
+      "title": "Le gaz domestique",
+      "titleAccent": "livré en confiance",
+      "text": "Les bouteilles jaunes Enora.bj de 3 à 50 kg, pour la maison, les commerces et les professionnels. Commandez en ligne en quelques clics.",
+      "cta1": "Voir la boutique",
+      "cta2": "Nous contacter"
+    },
+    "prev": "Diapositive précédente",
+    "next": "Diapositive suivante",
+    "goTo": "Aller à la diapositive {{n}}"
+  },
+  "quick": {
+    "stations": {
+      "title": "Trouver une station",
+      "text": "Localisez le point ZENER le plus proche et lancez l'itinéraire."
+    },
+    "zencard": {
+      "title": "ZenCard",
+      "text": "Votre carte carburant rechargeable, pour particuliers et flottes."
+    },
+    "gas": {
+      "title": "Gaz Enora",
+      "text": "Bouteilles de 3 à 50 kg disponibles à la commande."
+    },
+    "business": {
+      "title": "Entreprises",
+      "text": "Des solutions énergétiques sur mesure pour vos activités."
+    }
+  },
+  "about": {
+    "eyebrow": "Qui sommes-nous",
+    "title": "Un groupe énergétique",
+    "titleAccent": "africain en mouvement",
+    "cta": "En savoir plus"
+  },
+  "solutions": {
+    "eyebrow": "Nos métiers",
+    "cta": "Tous nos services"
+  },
+  "network": {
+    "eyebrow": "Réseau",
+    "title": "ZENER Bénin,",
+    "titleAccent": "à vos côtés",
+    "text": "Basés à Cotonou, nous garantissons une proximité et une disponibilité permanente de nos produits et services, avec l'ambition de développer notre réseau sur tout le territoire national.",
+    "cta": "Découvrir le réseau",
+    "hq": "Siège",
+    "hours": "Lun - Ven, 08h00 - 17h00"
+  },
+  "products": {
+    "eyebrow": "Boutique",
+    "title": "Gaz et accessoires",
+    "order": "Commander"
+  },
+  "newsBlock": {
+    "title": "Actualités",
+    "seeAll": "Voir tout",
+    "readMore": "En savoir plus"
+  },
+  "careers": {
+    "eyebrow": "Carrières",
+    "title": "Rejoignez l'énergie ZENER",
+    "text": "Nous recherchons des talents engagés pour accompagner notre développement au Bénin. Consultez nos offres ou envoyez une candidature spontanée.",
+    "openings_one": "{{count}} offre ouverte",
+    "openings_other": "{{count}} offres ouvertes",
+    "none": "Candidatures spontanées acceptées",
+    "cta": "Voir les offres"
   }
 }

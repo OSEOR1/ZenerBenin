@@ -1,0 +1,53 @@
+{
+  "hero": {
+    "badge": "CONTACTE-NOS",
+    "title": "Falemos das suas necessidades energéticas",
+    "description": "A nossa equipa está ao seu dispor para responder a todas as suas perguntas e acompanhá-lo nos seus projetos."
+  },
+  "info": {
+    "header": {
+      "title": "Os nossos contactos",
+      "text": "Encontre todas as informações úteis para contactar rapidamente as equipas ZENER."
+    },
+    "address": {
+      "title": "Morada",
+      "line1": "Carré 426, Quartier Gbenan, Cotonou, Benim",
+      "line2": "7.º distrito, em frente à Igreja Evangélica Source de Vie"
+    },
+    "phone": {
+      "title": "Telefone",
+      "value": "01 92 35 00 00"
+    },
+    "email": {
+      "title": "E-mail",
+      "value": "Salomon.agbogan@zener.bj"
+    },
+    "hours": {
+      "title": "Horário",
+      "days": "Seg - Sex",
+      "time": "08h00 às 17h00"
+    }
+  },
+  "form": {
+    "header": {
+      "title": "Envie-nos uma mensagem",
+      "text": "Preencha este formulário e a nossa equipa responder-lhe-á com a maior brevidade."
+    },
+    "success": {
+      "title": "Mensagem enviada com sucesso",
+      "text": "Obrigado pelo seu contacto. A nossa equipa responder-lhe-á com a maior brevidade possível."
+    },
+    "fields": {
+      "name": { "label": "Nome completo *", "placeholder": "O seu nome completo" },
+      "email": { "label": "Endereço de e-mail *", "placeholder": "exemplo@email.com" },
+      "phone": { "label": "Telefone", "placeholder": "+229 XX XX XX XX" },
+      "subject": { "label": "Assunto *", "placeholder": "Assunto do seu pedido" },
+      "message": { "label": "A sua mensagem *", "placeholder": "Descreva o seu pedido..." }
+    },
+    "submitCta": "Enviar a mensagem"
+  },
+  "map": {
+    "title": "Onde estamos",
+    "placeholder": "Google Maps aqui"
+  }
+}

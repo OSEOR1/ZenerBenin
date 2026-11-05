@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import PageHero from '../components/PageHero.jsx';
 import FAQSection from '../components/FAQSection.jsx';
 import { faqs } from '../data/faq.js';
 import { pickLang } from '../utils/i18nData.js';
@@ -10,6 +11,9 @@ function FAQ() {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
   const [query, setQuery] = useState('');
+
+  const phone = t('contact.info.phone.value');
+  const email = t('contact.info.email.value');
 
   const localizedFaqs = useMemo(
     () =>
@@ -47,51 +51,70 @@ function FAQ() {
     <div className="page-faq">
       <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
 
-      <section className="faq-hero">
-        <div className="faq-overlay"></div>
+      <PageHero
+        image="/images/why-zener.png"
+        eyebrow={t('faqPage.hero.badge')}
+        title={t('faqPage.hero.title')}
+        text={t('faqPage.hero.description')}
+        current={t('nav.faq')}
+      >
+        <div className="faq-search">
+          <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input
+            type="search"
+            placeholder={t('faqPage.search.placeholder')}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            aria-label={t('faqPage.search.ariaLabel')}
+          />
+        </div>
+      </PageHero>
 
-        <div className="container">
-          <div className="faq-hero-content">
-            <span className="faq-badge">{t('faqPage.hero.badge')}</span>
-            <h1>{t('faqPage.hero.title')}</h1>
-            <p>{t('faqPage.hero.description')}</p>
+      <section className="zp-section">
+        <div className="zn-wrap faq-layout">
+          <aside className="zp-aside faq-help">
+            <span className="zp-card-icon">
+              <i className="fa-solid fa-headset" aria-hidden="true"></i>
+            </span>
+            <h2>{t('faqPage.cta.title')}</h2>
+            <p>{t('faqPage.cta.text')}</p>
+            <ul className="zp-info-list">
+              <li>
+                <i className="fa-solid fa-phone" aria-hidden="true"></i>
+                <a href={`tel:+229${phone.replace(/\s/g, '')}`}>
+                  <span>{t('contact.info.phone.title')}</span>
+                  <strong>{phone}</strong>
+                </a>
+              </li>
+              <li>
+                <i className="fa-regular fa-envelope" aria-hidden="true"></i>
+                <a href={`mailto:${email}`}>
+                  <span>{t('contact.info.email.title')}</span>
+                  <strong>{email}</strong>
+                </a>
+              </li>
+            </ul>
+            <Link to="/contact" className="zn-btn zn-btn-primary faq-help-cta">
+              {t('faqPage.cta.button')}
+              <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </Link>
+          </aside>
+
+          <div>
+            {filtered.length === 0 ? (
+              <div className="zp-empty">
+                <i className="fa-regular fa-circle-question" aria-hidden="true"></i>
+                <p>{t('faqPage.empty')}</p>
+              </div>
+            ) : (
+              <div className="zp-accordion">
+                <FAQSection key={query} items={filtered} />
+              </div>
+            )}
           </div>
         </div>
       </section>
 
-      <section className="faq-section">
-        <div className="container">
-          <div className="faq-search">
-            <i className="fa-solid fa-magnifying-glass"></i>
-            <input
-              type="search"
-              placeholder={t('faqPage.search.placeholder')}
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              aria-label={t('faqPage.search.ariaLabel')}
-            />
-          </div>
-
-          {filtered.length === 0 ? (
-            <p className="faq-empty">{t('faqPage.empty')}</p>
-          ) : (
-            <div className="faq-list">
-              <FAQSection items={filtered} />
-            </div>
-          )}
-        </div>
-      </section>
-
-      <section className="faq-cta">
-        <div className="container">
-          <h2>{t('faqPage.cta.title')}</h2>
-          <p>{t('faqPage.cta.text')}</p>
-
-          <Link to="/contact" className="cta-btn">
-            {t('faqPage.cta.button')}
-          </Link>
-        </div>
-      </section>
     </div>
   );
 }

@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import PageHero from '../components/PageHero.jsx';
+import CtaBand from '../components/CtaBand.jsx';
 import StationCard from '../components/StationCard.jsx';
 import StationsMap from '../components/StationsMap.jsx';
 import { stations } from '../data/stations.js';
@@ -10,67 +12,51 @@ function Stations() {
 
   return (
     <div className="page-stations">
-      {/* HERO */}
-      <section className="stations-hero">
-        <div className="stations-overlay"></div>
+      <PageHero
+        image="/images/station-banner.png"
+        eyebrow={t('stations.hero.badge')}
+        title={t('stations.hero.title')}
+        text={t('stations.hero.text')}
+        current={t('nav.stations')}
+      />
 
-        <div className="container">
-          <div className="stations-content">
-            <span className="stations-badge">{t('stations.hero.badge')}</span>
-            <h1>{t('stations.hero.title')}</h1>
-            <p>{t('stations.hero.text')}</p>
+      {/* LISTE + CARTE */}
+      <section className="zp-section">
+        <div className="zn-wrap stations-layout">
+          <div className="stations-side">
+            <div className="zp-head">
+              <span className="zn-eyebrow">{t('stations.map.title')}</span>
+              <h2 className="zn-h2">{t('stations.list.title')}</h2>
+              <p className="zn-lead">{t('stations.map.text')}</p>
+            </div>
+
+            <div className="stations-list">
+              {stations.map((station) => (
+                <StationCard
+                  key={station.id}
+                  id={station.id}
+                  name={station.name}
+                  image={station.image}
+                  city={station.city}
+                  address={station.address}
+                  phone={station.phone}
+                />
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
 
-      {/* CARTE */}
-      <section className="stations-intro">
-        <div className="container">
-          <div className="section-heading">
-            <h2>{t('stations.map.title')}</h2>
-            <p>{t('stations.map.text')}</p>
-          </div>
-
-          <div className="map-wrapper">
+          <div className="stations-map">
             <StationsMap stations={stations} />
           </div>
         </div>
       </section>
 
-      {/* STATIONS */}
-      <section className="stations-list">
-        <div className="container">
-          <div className="section-heading">
-            <h2>{t('stations.list.title')}</h2>
-          </div>
-
-          <div className="stations-grid">
-            {stations.map((station) => (
-              <StationCard
-                key={station.id}
-                id={station.id}
-                name={station.name}
-                image={station.image}
-                city={station.city}
-                address={station.address}
-                phone={station.phone}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="station-cta">
-        <div className="container">
-          <h2>{t('stations.cta.title')}</h2>
-          <p>{t('stations.cta.text')}</p>
-
-          <Link to="/contact" className="cta-btn">
-            {t('stations.cta.button')}
-          </Link>
-        </div>
-      </section>
+      <CtaBand title={t('stations.cta.title')} text={t('stations.cta.text')} image="/images/station1.png">
+        <Link to="/contact" className="zn-btn zn-btn-accent">
+          {t('stations.cta.button')}
+          <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </Link>
+      </CtaBand>
     </div>
   );
 }

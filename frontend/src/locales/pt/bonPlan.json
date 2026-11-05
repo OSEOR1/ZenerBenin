@@ -1,0 +1,48 @@
+{
+  "anniv": {
+    "badge": "15 ANOS",
+    "textBefore": "A ZENER celebra",
+    "textStrong": "15 anos de excelência energética",
+    "textAfter": "ao serviço de particulares, empresas e instituições no Benim."
+  },
+  "hero": {
+    "tag": "ZENER",
+    "titleLine1": "Promoções",
+    "titleAmp": "&",
+    "titleLine2": "ZenCard",
+    "text": "Ofertas especiais, promoções e vantagens exclusivas selecionadas para si.",
+    "cta": "💳 Recarregar o meu ZenCard"
+  },
+  "section": {
+    "tag": "Ofertas e promoções",
+    "title": "As nossas promoções do momento"
+  },
+  "gallery": {
+    "badge": "ZenCard",
+    "enlarge": "🔍 Ampliar",
+    "items": {
+      "pub2": { "alt": "ZenCard Pub 2", "title": "ZenCard — Oferta Especial" },
+      "pub3": { "alt": "ZenCard Pub 3", "title": "ZenCard — Promoção Exclusiva" },
+      "pub5": { "alt": "ZenCard Pub 5", "title": "ZenCard — Promoção #5" },
+      "pub5b": { "alt": "ZenCard Pub 5B", "title": "ZenCard — Edição Especial" },
+      "pub6": { "alt": "ZenCard Pub 6", "title": "ZenCard — Promoção #6" },
+      "pub6b": { "alt": "ZenCard Pub 6B", "title": "ZenCard — Oferta Limitada" },
+      "pub7": { "alt": "ZenCard Pub 7", "title": "ZenCard — Promoção #7" },
+      "product": { "alt": "ZenCard Produto", "title": "ZenCard — O Produto" }
+    }
+  },
+  "textCard": {
+    "badge": "Promoção",
+    "title": "Formação Gratuita: Excel RH",
+    "text": "A Kapi Consult oferece-lhe acesso gratuito à sua formação Excel RH.",
+    "link": "Ver o detalhe →"
+  },
+  "lightbox": {
+    "close": "✕"
+  },
+  "zencardModal": {
+    "close": "✕",
+    "title": "Recarga ZenCard",
+    "text": "O sistema de recarga estará disponível em breve."
+  }
+}

@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import PageHero from '../components/PageHero.jsx';
 import { useCart } from '../context/CartContext.jsx';
 import { stations } from '../data/stations.js';
 import { parsePrice, formatPrice } from '../utils/price.js';
-import './Checkout.css';
+import './Boutique.css';
 
 const initialForm = {
   nom: '',
@@ -45,31 +46,37 @@ function Checkout() {
     }
   };
 
+  const hero = (
+    <PageHero
+      compact
+      eyebrow={t('checkout.hero.badge')}
+      title={t('checkout.hero.title')}
+      crumbs={[
+        { to: '/boutique', label: t('footer.shop') },
+        { to: '/panier', label: t('nav.cart') },
+      ]}
+    />
+  );
+
   if (orderPlaced) {
     return (
       <div className="page-checkout">
-        <section className="checkout-hero">
-          <div className="container">
-            <span className="checkout-badge">{t('checkout.hero.badge')}</span>
-            <h1>{t('checkout.hero.title')}</h1>
-          </div>
-        </section>
-
-        <section className="checkout-section container">
-          <div className="checkout-success">
-            <div className="success-icon">
-              <i className="fa-solid fa-check"></i>
-            </div>
-            <h2>{t('checkout.success.title')}</h2>
-            <p>{t('checkout.success.text', { orderNumber })}</p>
-
-            <div className="checkout-success-actions">
-              <Link to="/" className="checkout-secondary-btn">
-                {t('checkout.success.backHome')}
-              </Link>
-              <Link to="/boutique" className="checkout-primary-btn">
-                {t('checkout.success.backShop')}
-              </Link>
+        {hero}
+        <section className="zp-section">
+          <div className="zn-wrap">
+            <div className="zp-empty order-success">
+              <i className="fa-solid fa-check" aria-hidden="true"></i>
+              <h3>{t('checkout.success.title')}</h3>
+              <p>{t('checkout.success.text', { orderNumber })}</p>
+              <div className="order-success-actions">
+                <Link to="/" className="zn-btn zn-btn-ghost">
+                  {t('checkout.success.backHome')}
+                </Link>
+                <Link to="/boutique" className="zn-btn zn-btn-primary">
+                  {t('checkout.success.backShop')}
+                  <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </Link>
+              </div>
             </div>
           </div>
         </section>
@@ -80,20 +87,17 @@ function Checkout() {
   if (items.length === 0) {
     return (
       <div className="page-checkout">
-        <section className="checkout-hero">
-          <div className="container">
-            <span className="checkout-badge">{t('checkout.hero.badge')}</span>
-            <h1>{t('checkout.hero.title')}</h1>
-          </div>
-        </section>
-
-        <section className="checkout-section container">
-          <div className="checkout-empty">
-            <i className="fa-solid fa-cart-shopping"></i>
-            <p>{t('checkout.empty.text')}</p>
-            <Link to="/boutique" className="checkout-primary-btn">
-              {t('checkout.empty.cta')}
-            </Link>
+        {hero}
+        <section className="zp-section">
+          <div className="zn-wrap">
+            <div className="zp-empty">
+              <i className="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+              <p>{t('checkout.empty.text')}</p>
+              <Link to="/boutique" className="zn-btn zn-btn-primary">
+                {t('checkout.empty.cta')}
+                <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </Link>
+            </div>
           </div>
         </section>
       </div>
@@ -102,170 +106,188 @@ function Checkout() {
 
   return (
     <div className="page-checkout">
-      <section className="checkout-hero">
-        <div className="container">
-          <span className="checkout-badge">{t('checkout.hero.badge')}</span>
-          <h1>{t('checkout.hero.title')}</h1>
-        </div>
-      </section>
+      {hero}
 
-      <section className="checkout-section container">
-        <form className="checkout-layout" onSubmit={handleSubmit}>
-          <div className="checkout-form-col">
-            <div className="checkout-block">
-              <h2>{t('checkout.form.contactTitle')}</h2>
+      <section className="zp-section">
+        <div className="zn-wrap">
+          <form className="order-layout" onSubmit={handleSubmit}>
+            <div className="checkout-steps">
+              <fieldset className="zp-panel checkout-step">
+                <legend>
+                  <span className="checkout-step-num">1</span>
+                  {t('checkout.form.contactTitle')}
+                </legend>
 
-              <div className="form-grid">
-                <div className="form-group full">
-                  <label>{t('checkout.form.fields.name.label')}</label>
-                  <input
-                    type="text"
-                    name="nom"
-                    value={form.nom}
-                    onChange={handleChange}
-                    placeholder={t('checkout.form.fields.name.placeholder')}
-                    required
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label>{t('checkout.form.fields.phone.label')}</label>
-                  <input
-                    type="text"
-                    name="telephone"
-                    value={form.telephone}
-                    onChange={handleChange}
-                    placeholder={t('checkout.form.fields.phone.placeholder')}
-                    required
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label>{t('checkout.form.fields.email.label')}</label>
-                  <input
-                    type="email"
-                    name="email"
-                    value={form.email}
-                    onChange={handleChange}
-                    placeholder={t('checkout.form.fields.email.placeholder')}
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="checkout-block">
-              <h2>{t('checkout.form.deliveryTitle')}</h2>
-
-              <div className="checkout-radio-row">
-                <label className="checkout-radio">
-                  <input
-                    type="radio"
-                    name="mode"
-                    value="retrait"
-                    checked={form.mode === 'retrait'}
-                    onChange={handleChange}
-                  />
-                  {t('checkout.form.delivery.pickup')}
-                </label>
-
-                <label className="checkout-radio">
-                  <input
-                    type="radio"
-                    name="mode"
-                    value="livraison"
-                    checked={form.mode === 'livraison'}
-                    onChange={handleChange}
-                  />
-                  {t('checkout.form.delivery.home')}
-                </label>
-              </div>
-
-              {form.mode === 'retrait' ? (
-                <div className="form-group full">
-                  <label>{t('checkout.form.stationLabel')}</label>
-                  <select name="station" value={form.station} onChange={handleChange} required>
-                    <option value="" disabled>
-                      {t('checkout.form.stationPlaceholder')}
-                    </option>
-                    {stations.map((station) => (
-                      <option value={station.id} key={station.id}>
-                        {station.name} — {station.city}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              ) : (
-                <div className="form-group full">
-                  <label>{t('checkout.form.addressLabel')}</label>
-                  <textarea
-                    name="adresse"
-                    value={form.adresse}
-                    onChange={handleChange}
-                    placeholder={t('checkout.form.addressPlaceholder')}
-                    required
-                  ></textarea>
-                </div>
-              )}
-            </div>
-
-            <div className="checkout-block">
-              <h2>{t('checkout.form.paymentTitle')}</h2>
-
-              <div className="checkout-radio-row">
-                <label className="checkout-radio">
-                  <input
-                    type="radio"
-                    name="paiement"
-                    value="especes"
-                    checked={form.paiement === 'especes'}
-                    onChange={handleChange}
-                  />
-                  {t('checkout.form.payment.cash')}
-                </label>
-
-                <label className="checkout-radio">
-                  <input
-                    type="radio"
-                    name="paiement"
-                    value="mobile"
-                    checked={form.paiement === 'mobile'}
-                    onChange={handleChange}
-                  />
-                  {t('checkout.form.payment.mobile')}
-                </label>
-              </div>
-            </div>
-          </div>
-
-          <aside className="checkout-summary">
-            <h2>{t('checkout.summary.title')}</h2>
-
-            <div className="checkout-summary-items">
-              {items.map((item) => (
-                <div className="checkout-summary-item" key={item.id}>
-                  <img src={item.image} alt={item.name} />
-                  <div className="checkout-summary-item-info">
-                    <span className="name">{item.name}</span>
-                    <span className="qty">× {item.quantity}</span>
+                <div className="zp-form-grid">
+                  <div className="zp-field zp-field--full">
+                    <label htmlFor="co-nom">{t('checkout.form.fields.name.label')}</label>
+                    <input
+                      id="co-nom"
+                      type="text"
+                      name="nom"
+                      autoComplete="name"
+                      value={form.nom}
+                      onChange={handleChange}
+                      placeholder={t('checkout.form.fields.name.placeholder')}
+                      required
+                    />
                   </div>
-                  <span className="line-total">
-                    {formatPrice(parsePrice(item.price) * item.quantity, lang)}
-                  </span>
+
+                  <div className="zp-field">
+                    <label htmlFor="co-tel">{t('checkout.form.fields.phone.label')}</label>
+                    <input
+                      id="co-tel"
+                      type="tel"
+                      name="telephone"
+                      autoComplete="tel"
+                      value={form.telephone}
+                      onChange={handleChange}
+                      placeholder={t('checkout.form.fields.phone.placeholder')}
+                      required
+                    />
+                  </div>
+
+                  <div className="zp-field">
+                    <label htmlFor="co-email">{t('checkout.form.fields.email.label')}</label>
+                    <input
+                      id="co-email"
+                      type="email"
+                      name="email"
+                      autoComplete="email"
+                      value={form.email}
+                      onChange={handleChange}
+                      placeholder={t('checkout.form.fields.email.placeholder')}
+                    />
+                  </div>
                 </div>
-              ))}
+              </fieldset>
+
+              <fieldset className="zp-panel checkout-step">
+                <legend>
+                  <span className="checkout-step-num">2</span>
+                  {t('checkout.form.deliveryTitle')}
+                </legend>
+
+                <div className="zp-choices">
+                  <label className="zp-choice">
+                    <input
+                      type="radio"
+                      name="mode"
+                      value="retrait"
+                      checked={form.mode === 'retrait'}
+                      onChange={handleChange}
+                    />
+                    <i className="fa-solid fa-store" aria-hidden="true"></i>
+                    {t('checkout.form.delivery.pickup')}
+                  </label>
+
+                  <label className="zp-choice">
+                    <input
+                      type="radio"
+                      name="mode"
+                      value="livraison"
+                      checked={form.mode === 'livraison'}
+                      onChange={handleChange}
+                    />
+                    <i className="fa-solid fa-truck" aria-hidden="true"></i>
+                    {t('checkout.form.delivery.home')}
+                  </label>
+                </div>
+
+                {form.mode === 'retrait' ? (
+                  <div className="zp-field checkout-sub">
+                    <label htmlFor="co-station">{t('checkout.form.stationLabel')}</label>
+                    <select id="co-station" name="station" value={form.station} onChange={handleChange} required>
+                      <option value="" disabled>
+                        {t('checkout.form.stationPlaceholder')}
+                      </option>
+                      {stations.map((station) => (
+                        <option value={station.id} key={station.id}>
+                          {station.name} — {station.city}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                ) : (
+                  <div className="zp-field checkout-sub">
+                    <label htmlFor="co-adresse">{t('checkout.form.addressLabel')}</label>
+                    <textarea
+                      id="co-adresse"
+                      name="adresse"
+                      autoComplete="street-address"
+                      value={form.adresse}
+                      onChange={handleChange}
+                      placeholder={t('checkout.form.addressPlaceholder')}
+                      required
+                    ></textarea>
+                  </div>
+                )}
+              </fieldset>
+
+              <fieldset className="zp-panel checkout-step">
+                <legend>
+                  <span className="checkout-step-num">3</span>
+                  {t('checkout.form.paymentTitle')}
+                </legend>
+
+                <div className="zp-choices">
+                  <label className="zp-choice">
+                    <input
+                      type="radio"
+                      name="paiement"
+                      value="especes"
+                      checked={form.paiement === 'especes'}
+                      onChange={handleChange}
+                    />
+                    <i className="fa-solid fa-money-bill-wave" aria-hidden="true"></i>
+                    {t('checkout.form.payment.cash')}
+                  </label>
+
+                  <label className="zp-choice">
+                    <input
+                      type="radio"
+                      name="paiement"
+                      value="mobile"
+                      checked={form.paiement === 'mobile'}
+                      onChange={handleChange}
+                    />
+                    <i className="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>
+                    {t('checkout.form.payment.mobile')}
+                  </label>
+                </div>
+              </fieldset>
             </div>
 
-            <div className="checkout-summary-total">
-              <span>{t('checkout.summary.total')}</span>
-              <span>{formatPrice(totalAmount, lang)}</span>
-            </div>
+            <aside className="zp-aside order-summary">
+              <h2>{t('checkout.summary.title')}</h2>
 
-            <button type="submit" className="checkout-primary-btn checkout-submit">
-              <i className="fa-solid fa-circle-check"></i>
-              {t('checkout.form.submitCta')}
-            </button>
-          </aside>
-        </form>
+              <ul className="order-items">
+                {items.map((item) => (
+                  <li key={item.id}>
+                    <img src={item.image} alt="" />
+                    <span>
+                      <strong>{item.name}</strong>
+                      <small>× {item.quantity}</small>
+                    </span>
+                    <span className="order-item-total">
+                      {formatPrice(parsePrice(item.price) * item.quantity, lang)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="order-total">
+                <span>{t('checkout.summary.total')}</span>
+                <strong>{formatPrice(totalAmount, lang)}</strong>
+              </div>
+
+              <button type="submit" className="zn-btn zn-btn-primary order-cta">
+                <i className="fa-solid fa-circle-check" aria-hidden="true"></i>
+                {t('checkout.form.submitCta')}
+              </button>
+            </aside>
+          </form>
+        </div>
       </section>
     </div>
   );

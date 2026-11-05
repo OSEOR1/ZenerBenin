@@ -1,0 +1,148 @@
+{
+  "hero": {
+    "badge": "SOBRE A ZENER",
+    "title": "A energia ao serviço do desenvolvimento",
+    "description": "Grupo energético africano presente no Benim, no Togo e na Guiné-Bissau."
+  },
+  "company": {
+    "subtitle": "A Zener em poucas palavras",
+    "title": "Uma experiência energética enraizada no Benim, uma ambição regional",
+    "p1": "A ZENER é um ator de referência do setor da energia no Benim, presente em toda a cadeia de valor: combustíveis, gás, lubrificantes, mobilidade e soluções energéticas para particulares, empresas e instituições. Ao longo dos anos, o Grupo desenvolveu infraestruturas, uma rede de distribuição e marcas fortes ao serviço destas utilizações.",
+    "p2": "Com base na sua implantação no Benim, a ZENER prossegue uma dinâmica de desenvolvimento regional com presença no Togo e na Guiné-Bissau, sustentada pelo domínio das suas atividades, pela proximidade com os seus mercados e pela inovação — ao serviço de uma energia mais acessível e mais próxima das utilizações.",
+    "badge": "anos de experiência energética",
+    "list": {
+      "quality": "Qualidade certificada",
+      "coverage": "Cobertura nacional",
+      "support": "Apoio ao cliente reativo",
+      "innovation": "Inovação permanente"
+    }
+  },
+  "stats": {
+    "stations": "Postos de abastecimento",
+    "partners": "Parceiros",
+    "clients": "Clientes satisfeitos",
+    "experience": "Anos de experiência"
+  },
+  "vision": {
+    "eyebrow": "Visão e estratégia",
+    "title": "Uma ambição regional",
+    "p1": "A ZENER tem a ambição de se tornar um parceiro energético de referência na África Ocidental e Central, desenvolvendo soluções adaptadas às realidades dos mercados e à evolução das utilizações.",
+    "p2": "A sua estratégia assenta na consolidação das suas atividades históricas, no desenvolvimento de novas soluções energéticas e de mobilidade, na inovação nos serviços e no reforço progressivo da sua presença regional. Esta ambição inscreve-se numa abordagem de crescimento responsável, assente no domínio das operações, na qualidade do serviço e na capacidade de responder de forma duradoura às necessidades dos territórios, das empresas e das populações."
+  },
+  "governance": {
+    "eyebrow": "Governação",
+    "title": "Governação",
+    "p1": "A governação da ZENER assenta em órgãos de decisão e de gestão que definem as orientações estratégicas, asseguram o acompanhamento das atividades e zelam pelo desempenho da empresa.",
+    "p2": "Apoia-se numa organização estruturada, numa repartição clara das responsabilidades e numa cultura de responsabilização a todos os níveis. Esta governação acompanha as ambições da ZENER, sustenta o domínio das suas operações e contribui para inscrever o seu desenvolvimento no longo prazo."
+  },
+  "presence": {
+    "eyebrow": "Presença geográfica",
+    "title": "Presença geográfica",
+    "p1": "A ZENER está presente no Benim, no Togo e na Guiné-Bissau, com atividades e equipas próximas das realidades de cada mercado.",
+    "p2": "Com base nesta implantação na África Ocidental, a ZENER prossegue o seu desenvolvimento regional com a ambição de reforçar a sua presença e de levar progressivamente as suas competências a novos mercados.",
+    "cta": "Ver todos os nossos postos"
+  },
+  "careers": {
+    "eyebrow": "Carreiras na Zener",
+    "title": "Desenvolva o seu potencial na Zener",
+    "text": "A ZENER constrói-se com mulheres e homens empenhados, que contribuem diariamente para transformar os setores da energia e da mobilidade na África Ocidental. O Grupo valoriza a responsabilidade, o espírito de iniciativa e o desenvolvimento de competências, num ambiente que incentiva a aprendizagem e a colaboração. A ZENER oferece oportunidades de evolução em profissões variadas, operacionais, técnicas, comerciais e digitais. Juntar-se à ZENER é participar num projeto em crescimento, com sentido e voltado para o futuro.",
+    "cta": "Ver as nossas ofertas"
+  },
+  "subsidiaries": {
+    "eyebrow": "As nossas filiais e entidades",
+    "title": "As nossas filiais e entidades",
+    "intro": "A ZENER desenvolve as suas atividades através de filiais e entidades especializadas, organizadas por mercados e áreas de especialização. Esta organização conjuga implantação local, domínio operacional e desenvolvimento de competências adaptadas às especificidades de cada atividade.",
+    "metiersTitle": "As nossas atividades",
+    "metiersIntro": "A ZENER reúne competências complementares nas atividades da energia, da mobilidade e dos serviços. Desenvolvidas por entidades especializadas e enraizadas nos seus mercados, permitem ao Grupo responder à diversidade de utilizações e necessidades.",
+    "prevAria": "Atividade anterior",
+    "nextAria": "Atividade seguinte",
+    "paginationAria": "Navegação do carrossel",
+    "metiers": {
+      "maritime": {
+        "title": "Abastecimento marítimo e aviação",
+        "text": "A ZENER assegura o abastecimento de combustível a navios através de operações de bunkering realizadas no respeito das exigências de segurança, qualidade e continuidade do serviço. No prolongamento desta experiência, a ZENER prepara o desenvolvimento de soluções destinadas ao setor da aviação, alargando progressivamente a sua intervenção às necessidades energéticas das atividades marítimas e aeronáuticas."
+      },
+      "fuel": {
+        "title": "Distribuição de combustíveis",
+        "text": "A ZENER assegura o aprovisionamento, o armazenamento e a distribuição de combustíveis através das suas infraestruturas dedicadas e da sua rede de postos de abastecimento Oasis, com atenção constante à qualidade, à segurança e à disponibilidade dos produtos. A sua oferta inclui nomeadamente o XtraLine para motores a gasolina e o XtraZole para motores a gasóleo, combustíveis desenvolvidos para acompanhar o desempenho e a proteção dos motores."
+      },
+      "gas": {
+        "title": "Gás e soluções energéticas",
+        "text": "A ZENER desenvolve soluções de gás destinadas a utilizações domésticas, profissionais e industriais, com uma exigência constante de segurança, fiabilidade e disponibilidade. Para além das utilizações tradicionais do gás, a ZENER alarga a sua experiência a novas aplicações energéticas, nomeadamente através do desenvolvimento de soluções Gas-to-Power."
+      },
+      "cards": {
+        "title": "Cartões e pagamentos",
+        "subtitle": "Soluções pensadas para simplificar e controlar as utilizações",
+        "text": "A ZENER desenvolve soluções de pagamento que facilitam as transações, o acompanhamento dos consumos e a gestão das despesas. Através dos seus diferentes cartões e do seu programa de fidelização, a ZENER enriquece a experiência dos seus clientes e propõe-lhes serviços adaptados às suas utilizações."
+      },
+      "lubricants": {
+        "title": "Lubrificantes e acessórios",
+        "text": "A ZENER desenvolve uma oferta diversificada de lubrificantes que respondem às exigências de desempenho, proteção e fiabilidade em diferentes setores de atividade. Esta experiência é complementada por uma gama de acessórios e equipamentos que enriquece a oferta da ZENER e responde à diversidade de utilizações dos seus clientes."
+      }
+    }
+  },
+  "profile": {
+    "eyebrow": "O seu perfil",
+    "title": "O seu perfil",
+    "cards": {
+      "business": {
+        "title": "Empresa / PME",
+        "text": "Soluções adaptadas às empresas para garantir os seus aprovisionamentos, controlar os seus custos e assegurar a continuidade das suas atividades."
+      },
+      "horeca": {
+        "title": "Horeca",
+        "text": "A ZENER acompanha hotéis, restaurantes, cafés e estabelecimentos de serviços com soluções energéticas adaptadas às suas necessidades de exploração e de continuidade de atividade."
+      },
+      "partners": {
+        "title": "Parceiros e instituições",
+        "text": "A ZENER desenvolve colaborações com instituições públicas, parceiros técnicos e financeiros e atores do desenvolvimento em torno de projetos que contribuem para o acesso à energia e para o desenvolvimento das infraestruturas energéticas."
+      }
+    }
+  },
+  "digital": {
+    "eyebrow": "Digital e inovação",
+    "title": "Digital e inovação",
+    "p1": "Na ZENER, o digital e a inovação prolongam as nossas atividades e transformam a forma como os nossos clientes acedem à energia e aos nossos serviços.",
+    "p2": "Através de um ecossistema de soluções conectadas, a ZENER simplifica as utilizações, enriquece a experiência do cliente e desenvolve novos serviços adaptados à evolução das necessidades.",
+    "cards": {
+      "zencard": {
+        "title": "ZenCard",
+        "text": "Uma solução de pagamento e de gestão que simplifica as compras, protege as transações e permite controlar melhor os consumos e as despesas."
+      },
+      "zenfamili": {
+        "title": "ZenFamili 360",
+        "text": "Um ecossistema digital que reúne os serviços ZENER e facilita o acesso às ofertas, o acompanhamento dos consumos, as interações e as vantagens propostas aos clientes."
+      },
+      "security": {
+        "title": "Segurança e dados",
+        "text": "A segurança das transações e a gestão responsável dos dados acompanham o desenvolvimento dos serviços digitais da ZENER e contribuem para a fiabilidade da experiência proposta aos utilizadores."
+      },
+      "zenmobility": {
+        "title": "ZenMobility",
+        "text": "Uma solução de abastecimento móvel concebida para aproximar a energia das necessidades operacionais das empresas e contribuir para a continuidade das suas atividades."
+      }
+    }
+  },
+  "rse": {
+    "eyebrow": "Política e RSE",
+    "title": "Política de RSE",
+    "p1": "Empresa do setor da energia, a ZENER exerce atividades que implicam uma responsabilidade particular para com os seus colaboradores, clientes, parceiros, comunidades e o ambiente.",
+    "p2": "A nossa abordagem de RSE está no centro do nosso desenvolvimento e das nossas operações. Traduz a nossa vontade de conjugar desempenho, controlo dos nossos impactos e contribuição positiva para os territórios onde estamos presentes.",
+    "p3": "Para além dos nossos compromissos, privilegiamos uma abordagem concreta e progressiva, assente em práticas responsáveis, na melhoria contínua e em iniciativas ligadas às realidades das nossas atividades e dos nossos mercados."
+  },
+  "mission": {
+    "mission": {
+      "title": "A nossa missão",
+      "text": "Fornecer uma energia fiável, acessível e sustentável."
+    },
+    "vision": {
+      "title": "A nossa visão",
+      "text": "Tornar-nos uma referência energética na África Ocidental."
+    }
+  },
+  "cta": {
+    "title": "Construamos juntos a energia de amanhã",
+    "text": "Acompanhamos as suas necessidades energéticas em todo o Benim.",
+    "button": "Contacte-nos"
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "hero": {
+    "titleLine1": "ZENER,",
+    "titleLine2": "A ENERGIA NO CENTRO",
+    "titleLine3": "DAS UTILIZAÇÕES",
+    "description": "Grupo energético africano, a ZENER desenvolve soluções de combustíveis, gás, mobilidade e serviços para acompanhar de forma duradoura particulares, empresas e instituições.",
+    "exploreCta": "Explorar as nossas soluções",
+    "zencardCta": "Obter o ZenCard"
+  },
+  "presentation": {
+    "badge": "Um grupo energético africano em movimento",
+    "text": "A ZENER desenvolve e implementa soluções energéticas adaptadas às realidades dos mercados africanos. Através das suas atividades nos combustíveis, no gás, nos lubrificantes, na mobilidade e nos serviços energéticos, o Grupo acompanha diariamente particulares, profissionais, empresas e instituições. Presente no Benim, no Togo e na Guiné-Bissau, a ZENER prossegue o seu desenvolvimento regional apoiando-se num conhecimento profundo dos seus mercados, em infraestruturas dedicadas e numa cultura de inovação orientada para as utilizações."
+  },
+  "stats": {
+    "countries": "Países de presença",
+    "employees": "Colaboradores",
+    "experience": "Anos de experiência",
+    "businesses": "Atividades estratégicas"
+  },
+  "expertise": {
+    "sectionTitle": "AS NOSSAS MARCAS E SOLUÇÕES",
+    "subtitle": "Marcas de referência e soluções inovadoras ao serviço da energia e da mobilidade.",
+    "label": "As nossas atividades",
+    "prevAria": "Atividade anterior",
+    "nextAria": "Atividade seguinte",
+    "paginationAria": "Navegação do carrossel",
+    "cards": {
+      "fuel": {
+        "title": "Distribuição de combustíveis",
+        "text": "Do aprovisionamento à distribuição, a ZENER aplica a sua experiência através das suas infraestruturas de armazenamento e da sua rede de postos de abastecimento, com atenção constante à qualidade, à segurança e à disponibilidade dos produtos."
+      },
+      "gas": {
+        "title": "Gás e soluções energéticas",
+        "text": "Da utilização doméstica às aplicações industriais, a ZENER aplica a sua experiência no gás e desenvolve soluções energéticas adaptadas aos novos desafios, nomeadamente através do Gas-to-Power."
+      },
+      "mobility": {
+        "title": "Mobilidade e Serviços",
+        "text": "Através de um ecossistema de serviços digitais e de soluções de mobilidade, a ZENER simplifica o acesso à energia, torna as utilizações mais fluidas e faz evoluir a experiência do cliente. Estas soluções prolongam as nossas atividades e abrem caminho a novas utilizações da energia e da mobilidade."
+      },
+      "lubricants": {
+        "title": "Lubrificantes e produtos especializados",
+        "text": "A ZENER completa a sua oferta energética com uma gama de lubrificantes e acessórios, pensada para conjugar desempenho, fiabilidade e qualidade de utilização."
+      },
+      "business": {
+        "title": "Soluções para empresas e instituições",
+        "text": "A ZENER coloca todas as suas competências ao serviço das empresas e das instituições, através de soluções adaptadas aos seus desafios energéticos, operacionais e de continuidade de atividade."
+      }
+    }
+  },
+  "banner": {
+    "title": "ZENER Benim, ao seu lado",
+    "text": "Sediados em Cotonou, garantimos proximidade e disponibilidade permanente dos nossos produtos e serviços, com a ambição de desenvolver a nossa rede em todo o território nacional.",
+    "cta": "Encontrar-nos"
+  },
+  "engagements": {
+    "sectionTitle": "Os nossos compromissos",
+    "quality": {
+      "title": "Qualidade",
+      "text": "Garantimos produtos e serviços em conformidade com as normas mais exigentes do setor."
+    },
+    "security": {
+      "title": "Segurança",
+      "text": "A proteção dos nossos clientes, colaboradores e infraestruturas continua a ser a nossa prioridade absoluta."
+    },
+    "responsibility": {
+      "title": "Responsabilidade",
+      "text": "Favorecemos um desenvolvimento sustentável através de ações responsáveis e respeitadoras do ambiente."
+    }
+  },
+  "shop": {
+    "title": "Descubra os nossos produtos de gás e acessórios",
+    "cta": "Ver a loja"
+  },
+  "news": {
+    "sectionTitle": "Notícias e perspetivas",
+    "badge": "NOTÍCIA",
+    "cta": "Todas as notícias"
+  },
+  "testimonials": {
+    "title": "Confiam em nós"
+  },
+  "faq": {
+    "sectionTitle": "Perguntas frequentes",
+    "cta": "Ver todas as perguntas frequentes"
+  },
+  "slides": {
+    "energy": {
+      "eyebrow": "Grupo energético africano",
+      "title": "A energia no centro",
+      "titleAccent": "do seu dia a dia",
+      "text": "Combustíveis, gás, lubrificantes e serviços: a ZENER acompanha diariamente particulares, empresas e instituições no Benim.",
+      "cta1": "Encontrar um posto",
+      "cta2": "As nossas soluções"
+    },
+    "zencard": {
+      "eyebrow": "ZenCard",
+      "title": "Pague o seu combustível",
+      "titleAccent": "sem dinheiro",
+      "text": "Um cartão recarregável para gerir as suas despesas de combustível, acompanhar as suas transações e pagar com toda a segurança na rede ZENER.",
+      "cta1": "Descobrir o ZenCard",
+      "cta2": "A minha área de cliente"
+    },
+    "gas": {
+      "eyebrow": "Gás Enora.bj",
+      "title": "O gás doméstico",
+      "titleAccent": "entregue com confiança",
+      "text": "As garrafas amarelas Enora.bj de 3 a 50 kg, para casas, comércios e profissionais. Encomende online em poucos cliques.",
+      "cta1": "Ver a loja",
+      "cta2": "Contacte-nos"
+    },
+    "prev": "Diapositivo anterior",
+    "next": "Diapositivo seguinte",
+    "goTo": "Ir para o diapositivo {{n}}"
+  },
+  "quick": {
+    "stations": {
+      "title": "Encontrar um posto",
+      "text": "Localize o ponto ZENER mais próximo e obtenha o itinerário."
+    },
+    "zencard": {
+      "title": "ZenCard",
+      "text": "O seu cartão de combustível recarregável, para particulares e frotas."
+    },
+    "gas": {
+      "title": "Gás Enora",
+      "text": "Garrafas de 3 a 50 kg disponíveis para encomenda."
+    },
+    "business": {
+      "title": "Empresas",
+      "text": "Soluções energéticas à medida para as suas atividades."
+    }
+  },
+  "about": {
+    "eyebrow": "Quem somos",
+    "title": "Um grupo energético",
+    "titleAccent": "africano em movimento",
+    "cta": "Saber mais"
+  },
+  "solutions": {
+    "eyebrow": "As nossas atividades",
+    "cta": "Todos os nossos serviços"
+  },
+  "network": {
+    "eyebrow": "Rede",
+    "title": "ZENER Benim,",
+    "titleAccent": "ao seu lado",
+    "text": "Sediados em Cotonou, garantimos proximidade e disponibilidade permanente dos nossos produtos e serviços, com a ambição de desenvolver a nossa rede em todo o território nacional.",
+    "cta": "Descobrir a rede",
+    "hq": "Sede",
+    "hours": "Seg - Sex, 08h00 - 17h00"
+  },
+  "products": {
+    "eyebrow": "Loja",
+    "title": "Gás e acessórios",
+    "order": "Encomendar"
+  },
+  "newsBlock": {
+    "title": "Notícias",
+    "seeAll": "Ver tudo",
+    "readMore": "Saber mais"
+  },
+  "careers": {
+    "eyebrow": "Carreiras",
+    "title": "Junte-se à energia ZENER",
+    "text": "Procuramos talentos empenhados para acompanhar o nosso desenvolvimento no Benim. Consulte as nossas ofertas ou envie uma candidatura espontânea.",
+    "openings_one": "{{count}} oferta aberta",
+    "openings_other": "{{count}} ofertas abertas",
+    "none": "Candidaturas espontâneas aceites",
+    "cta": "Ver as ofertas"
+  }
+}

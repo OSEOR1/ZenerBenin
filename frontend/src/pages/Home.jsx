@@ -1,33 +1,158 @@
-import { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useCart } from '../context/CartContext.jsx';
 import Counter from '../components/Counter.jsx';
 import FAQSection from '../components/FAQSection.jsx';
-import useRevealOnScroll from '../hooks/useRevealOnScroll.js';
-import { boutiqueProducts, actualites } from '../data/mockData.js';
+import StationsMap from '../components/StationsMap.jsx';
+import Reveal from '../components/Reveal.jsx';
+import { boutiqueProducts, actualites, offres } from '../data/mockData.js';
+import { stations } from '../data/stations.js';
 import { faqs } from '../data/faq.js';
+import { formatDate, LONG_DATE } from '../utils/locale.js';
 import { pickLang } from '../utils/i18nData.js';
+import './Home.css';
 
 const homeFaqIds = [1, 3, 4, 5, 6];
+const SLIDE_DELAY = 6500;
+
+/* ---------- Hero : carrousel plein écran ---------- */
+function HeroSlider() {
+  const { t } = useTranslation();
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  const slides = [
+    { key: 'energy', image: '/images/hero-zener.png', to1: '/stations', to2: '/services' },
+    { key: 'zencard', image: '/images/zencard_pub2.jpg', to1: '/zencard', to2: '/portail-client/connexion' },
+    { key: 'gas', image: '/images/enora/enora-gamme.jpg', to1: '/boutique', to2: '/contact' },
+  ];
+  const count = slides.length;
+
+  const go = useCallback((n) => setIndex((n + count) % count), [count]);
+
+  useEffect(() => {
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (paused || reduce) return undefined;
+    const id = setTimeout(() => go(index + 1), SLIDE_DELAY);
+    return () => clearTimeout(id);
+  }, [index, paused, go]);
+
+  return (
+    <section
+      className="zh-hero"
+      aria-roledescription="carousel"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
+      {slides.map((s, i) => (
+        <div
+          key={s.key}
+          className={`zh-slide${i === index ? ' is-active' : ''}`}
+          aria-hidden={i !== index}
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`${i + 1} / ${count}`}
+        >
+          <img className="zh-slide-bg" src={s.image} alt="" loading={i === 0 ? 'eager' : 'lazy'} />
+          <div className="zh-slide-shade"></div>
+
+          <div className="zn-wrap zh-slide-content">
+            <span className="zh-hero-eyebrow">{t(`home.slides.${s.key}.eyebrow`)}</span>
+            <h1 className="zh-hero-title">
+              {t(`home.slides.${s.key}.title`)}{' '}
+              <span>{t(`home.slides.${s.key}.titleAccent`)}</span>
+            </h1>
+            <p className="zh-hero-text">{t(`home.slides.${s.key}.text`)}</p>
+            <div className="zh-hero-ctas">
+              <Link to={s.to1} className="zn-btn zn-btn-accent" tabIndex={i === index ? 0 : -1}>
+                {t(`home.slides.${s.key}.cta1`)}
+                <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </Link>
+              <Link to={s.to2} className="zn-btn zn-btn-light" tabIndex={i === index ? 0 : -1}>
+                {t(`home.slides.${s.key}.cta2`)}
+              </Link>
+            </div>
+          </div>
+        </div>
+      ))}
+
+      <div className="zn-wrap zh-hero-controls">
+        <div className="zh-dots">
+          {slides.map((s, i) => (
+            <button
+              key={s.key}
+              type="button"
+              className={`zh-dot${i === index ? ' is-active' : ''}`}
+              aria-label={t('home.slides.goTo', { n: i + 1 })}
+              aria-current={i === index}
+              onClick={() => go(i)}
+            >
+              <span
+                key={`${index}-${paused}`}
+                style={{ animationDuration: `${SLIDE_DELAY}ms`, animationPlayState: paused ? 'paused' : 'running' }}
+              ></span>
+            </button>
+          ))}
+        </div>
+        <div className="zh-arrows">
+          <button type="button" onClick={() => go(index - 1)} aria-label={t('home.slides.prev')}>
+            <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          </button>
+          <button type="button" onClick={() => go(index + 1)} aria-label={t('home.slides.next')}>
+            <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function Home() {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
+  const fmtDate = (d) => formatDate(d, lang, LONG_DATE);
+  const { addItem } = useCart();
+  const navigate = useNavigate();
+
+  // Ajoute le produit puis emmène directement au panier pour finaliser.
+  const addToCartAndGo = (product) => {
+    addItem(product);
+    navigate('/panier');
+  };
+
+  const quickLinks = [
+    { key: 'stations', icon: 'fa-gas-pump', to: '/stations' },
+    { key: 'zencard', icon: 'fa-credit-card', to: '/zencard' },
+    { key: 'gas', icon: 'fa-fire-flame-simple', to: '/boutique' },
+    { key: 'business', icon: 'fa-building', to: '/services' },
+  ];
 
   const stats = [
-    { target: 3, prefix: '', icon: 'fa-earth-africa', label: t('home.stats.countries') },
-    { target: 600, prefix: '+', icon: 'fa-users', label: t('home.stats.employees') },
-    { target: 15, prefix: '+', icon: 'fa-hourglass-half', label: t('home.stats.experience') },
-    { target: 5, prefix: '', icon: 'fa-briefcase', label: t('home.stats.businesses') },
+    { target: 3, prefix: '', label: t('home.stats.countries') },
+    { target: 600, prefix: '+', label: t('home.stats.employees') },
+    { target: 15, prefix: '+', label: t('home.stats.experience') },
+    { target: 5, prefix: '', label: t('home.stats.businesses') },
   ];
 
-  const expertiseCards = [
-    { img: '/images/card1.jpg', title: t('home.expertise.cards.fuel.title'), text: t('home.expertise.cards.fuel.text') },
-    { img: '/images/card2.jpg', title: t('home.expertise.cards.gas.title'), text: t('home.expertise.cards.gas.text') },
-    { img: '/images/card3.jpg', title: t('home.expertise.cards.mobility.title'), text: t('home.expertise.cards.mobility.text') },
-    { img: '/images/card4.jpg', title: t('home.expertise.cards.lubricants.title'), text: t('home.expertise.cards.lubricants.text') },
-    { img: '/images/card5.jpg', title: t('home.expertise.cards.business.title'), text: t('home.expertise.cards.business.text') },
+  const solutions = [
+    { key: 'fuel', img: '/images/card1.jpg' },
+    { key: 'gas', img: '/images/card2.jpg' },
+    { key: 'mobility', img: '/images/card3.jpg' },
+    { key: 'lubricants', img: '/images/card4.jpg' },
+    { key: 'business', img: '/images/card5.jpg' },
   ];
+
+  const engagements = [
+    { key: 'quality', icon: 'fa-award', img: '/images/station1.png' },
+    { key: 'security', icon: 'fa-shield-halved', img: '/images/securite.jpg' },
+    { key: 'responsibility', icon: 'fa-leaf', img: '/images/qualite2.jpg' },
+  ];
+
+  const openOffers = offres.filter((o) => o.actif).length;
+  const hq = stations[0];
 
   const homeFaqs = homeFaqIds
     .map((id) => faqs.find((item) => item.id === id))
@@ -38,305 +163,293 @@ function Home() {
       answer: pickLang(item.answer, lang),
     }));
 
-  const swiperRef = useRef(null);
-  const expertiseSwiperRef = useRef(null);
-  const [presentationRef, presentationVisible] = useRevealOnScroll();
-  const [statsRef, statsVisible] = useRevealOnScroll();
-
-  useEffect(() => {
-    if (!window.Swiper || !swiperRef.current) return undefined;
-
-    const swiper = new window.Swiper(swiperRef.current, {
-      slidesPerView: 3,
-      spaceBetween: 30,
-      loop: true,
-      navigation: {
-        nextEl: '.shop-next',
-        prevEl: '.shop-prev',
-      },
-      autoplay: {
-        delay: 3000,
-        disableOnInteraction: false,
-      },
-      breakpoints: {
-        320: { slidesPerView: 1 },
-        768: { slidesPerView: 2 },
-        1200: { slidesPerView: 3 },
-      },
-    });
-
-    return () => swiper.destroy(true, true);
-  }, [lang]);
-
-  useEffect(() => {
-    if (!window.Swiper || !expertiseSwiperRef.current) return undefined;
-
-    const swiper = new window.Swiper(expertiseSwiperRef.current, {
-      slidesPerView: 'auto',
-      spaceBetween: 16,
-      loop: true,
-      keyboard: { enabled: true },
-      a11y: {
-        enabled: true,
-        prevSlideMessage: t('home.expertise.prevAria'),
-        nextSlideMessage: t('home.expertise.nextAria'),
-      },
-      navigation: {
-        nextEl: '.expertise-next',
-        prevEl: '.expertise-prev',
-      },
-      pagination: {
-        el: '.expertise-pagination',
-        clickable: true,
-      },
-      autoplay: {
-        delay: 3500,
-        disableOnInteraction: true,
-        pauseOnMouseEnter: true,
-      },
-    });
-
-    return () => swiper.destroy(true, true);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lang]);
+  const productsRef = useRef(null);
+  const scrollProducts = (dir) => {
+    const el = productsRef.current;
+    if (el) el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: 'smooth' });
+  };
 
   return (
-    <div className="home-page">
-      {/* HERO */}
-      <section className="hero">
-        <video className="hero-video" autoPlay muted loop playsInline poster="/images/hero-zener.png">
-          <source src="/videos/hero.mp4" type="video/mp4" />
-        </video>
+    <div className="zh-page">
+      <HeroSlider />
 
-        <div className="hero-gradient"></div>
-
-        <div className="hero-content">
-          <h1 className="hero-title">
-            <span className="hero-line">
-              <strong>{t('home.hero.titleLine1')}</strong>
-            </span>
-            <span className="hero-line hero-bold">{t('home.hero.titleLine2')}</span>
-            <span className="hero-line hero-bold">{t('home.hero.titleLine3')}</span>
-          </h1>
-
-          <p className="hero-description">{t('home.hero.description')}</p>
-
-          <div className="hero-buttons">
-            <Link to="/services" className="hero-btn">
-              {t('home.hero.exploreCta')}
-            </Link>
-            <Link to="/zencard" className="hero-btn hero-btn-outline">
-              {t('home.hero.zencardCta')}
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* PRESENTATION */}
-      <section className="presentation container">
-        <div className="section-badge">
-          <span className="badge-dot"></span>
-          {t('home.presentation.badge')}
-        </div>
-
-        <div
-          className={`presentation-grid reveal-on-scroll${presentationVisible ? ' is-visible' : ''}`}
-          ref={presentationRef}
-        >
-          <div className="presentation-image">
-            <img src="/images/station.png" alt="Station Zener" />
-          </div>
-
-          <div className="presentation-text">
-            <i className="fa-solid fa-quote-right quote-icon"></i>
-            <p>{t('home.presentation.text')}</p>
-          </div>
-        </div>
-      </section>
-
-      {/* STATS */}
-      <section className="stats-section">
-        <div
-          className={`stats-wrapper reveal-on-scroll${statsVisible ? ' is-visible' : ''}`}
-          ref={statsRef}
-        >
-          {stats.map((stat, i) => (
-            <div className="stat-item" key={stat.label} style={{ transitionDelay: `${i * 0.12}s` }}>
-              <div className="stat-circle">
-                <i className={`fa-solid ${stat.icon} stat-icon`}></i>
-                <span className="stat-number">
-                  {stat.prefix}
-                  <Counter target={stat.target} />
+      {/* ACCÈS RAPIDES — chevauchent le bas du hero */}
+      <section className="zh-quick" aria-label="Accès rapides">
+        <div className="zn-wrap">
+          <div className="zh-quick-grid">
+            {quickLinks.map((q) => (
+              <Link to={q.to} className="zh-quick-card" key={q.key}>
+                <span className="zh-quick-icon">
+                  <i className={`fa-solid ${q.icon}`} aria-hidden="true"></i>
                 </span>
-              </div>
-              <p>{stat.label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* EXPERTISE */}
-      <section className="expertise-section">
-        <div className="expertise-container">
-          <div className="section-title">{t('home.expertise.sectionTitle')}</div>
-
-          <p className="expertise-subtitle">{t('home.expertise.subtitle')}</p>
-
-          <h3 className="expertise-label">{t('home.expertise.label')}</h3>
-
-          <div className="expertise-slider">
-            <button type="button" className="expertise-prev" aria-label={t('home.expertise.prevAria')}>
-              <i className="fa-solid fa-chevron-left"></i>
-            </button>
-
-            <div className="swiper expertiseSwiper" ref={expertiseSwiperRef}>
-              <div className="swiper-wrapper">
-                {expertiseCards.map((card, i) => (
-                  <article className="swiper-slide expertise-card" key={i}>
-                    <img src={card.img} alt="" loading="lazy" />
-                    <div className="card-overlay">
-                      <h3>{card.title}</h3>
-                      <p>{card.text}</p>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-
-            <button type="button" className="expertise-next" aria-label={t('home.expertise.nextAria')}>
-              <i className="fa-solid fa-chevron-right"></i>
-            </button>
-
-            <div className="expertise-pagination" aria-label={t('home.expertise.paginationAria')}></div>
+                <span className="zh-quick-body">
+                  <strong>{t(`home.quick.${q.key}.title`)}</strong>
+                  <span>{t(`home.quick.${q.key}.text`)}</span>
+                </span>
+                <i className="fa-solid fa-arrow-right zh-quick-arrow" aria-hidden="true"></i>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="expertise-banner">
-        <div className="expertise-banner-overlay"></div>
+      {/* QUI SOMMES-NOUS + CHIFFRES */}
+      <section className="zh-section zh-about">
+        <div className="zn-wrap zh-about-grid">
+          <Reveal className="zh-about-media">
+            <img src="/images/station.png" alt="Station ZENER" loading="lazy" />
+            <div className="zh-about-badge">
+              <strong>+15</strong>
+              <span>{t('home.stats.experience')}</span>
+            </div>
+          </Reveal>
 
-        <div className="expertise-banner-content">
-          <div className="banner-title">{t('home.banner.title')}</div>
+          <Reveal className="zh-about-text">
+            <span className="zn-eyebrow">{t('home.about.eyebrow')}</span>
+            <h2 className="zn-h2">
+              {t('home.about.title')} <span className="zn-accent">{t('home.about.titleAccent')}</span>
+            </h2>
+            <p className="zn-lead">{t('home.presentation.text')}</p>
 
-          <p>{t('home.banner.text')}</p>
+            <div className="zh-stats">
+              {stats.map((s) => (
+                <div className="zh-stat" key={s.label}>
+                  <span className="zh-stat-num">
+                    {s.prefix}
+                    <Counter target={s.target} />
+                  </span>
+                  <span className="zh-stat-label">{s.label}</span>
+                </div>
+              ))}
+            </div>
 
-          <Link to="/stations" className="banner-btn">
-            {t('home.banner.cta')}
-          </Link>
+            <Link to="/a-propos" className="zn-btn zn-btn-primary">
+              {t('home.about.cta')}
+              <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* MÉTIERS */}
+      <section className="zh-section zh-solutions">
+        <div className="zn-wrap">
+          <div className="zh-head">
+            <div>
+              <span className="zn-eyebrow">{t('home.solutions.eyebrow')}</span>
+              <h2 className="zn-h2">{t('home.expertise.sectionTitle')}</h2>
+              <p className="zn-lead">{t('home.expertise.subtitle')}</p>
+            </div>
+            <Link to="/services" className="zn-btn zn-btn-ghost">
+              {t('home.solutions.cta')}
+              <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </Link>
+          </div>
+
+          <div className="zh-solutions-grid">
+            {solutions.map((s, i) => (
+              <Reveal as="article" className={`zh-solution zh-solution-${i + 1}`} key={s.key}>
+                <img src={s.img} alt="" loading="lazy" />
+                <div className="zh-solution-body">
+                  <span className="zh-solution-index">0{i + 1}</span>
+                  <h3>{t(`home.expertise.cards.${s.key}.title`)}</h3>
+                  <p>{t(`home.expertise.cards.${s.key}.text`)}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* RÉSEAU + CARTE */}
+      <section className="zh-section zh-network">
+        <div className="zn-wrap zh-network-grid">
+          <Reveal className="zh-network-text">
+            <span className="zn-eyebrow">{t('home.network.eyebrow')}</span>
+            <h2 className="zn-h2">
+              {t('home.network.title')} <span className="zn-accent">{t('home.network.titleAccent')}</span>
+            </h2>
+            <p className="zn-lead">{t('home.network.text')}</p>
+
+            {hq && (
+              <div className="zh-hq-card">
+                <span className="zh-hq-icon">
+                  <i className="fa-solid fa-location-dot" aria-hidden="true"></i>
+                </span>
+                <div>
+                  <strong>
+                    {t('home.network.hq')} · {hq.city}
+                  </strong>
+                  <p>{t('contact.info.address.line1')}</p>
+                  <p className="zh-hq-meta">
+                    <i className="fa-regular fa-clock" aria-hidden="true"></i> {t('home.network.hours')}
+                  </p>
+                </div>
+              </div>
+            )}
+
+            <Link to="/stations" className="zn-btn zn-btn-primary">
+              {t('home.network.cta')}
+              <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </Link>
+          </Reveal>
+
+          <Reveal className="zh-map-frame">
+            <StationsMap stations={stations} />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* PRODUITS ENORA */}
+      <section className="zh-section zh-products">
+        <div className="zn-wrap">
+          <div className="zh-head">
+            <div>
+              <span className="zn-eyebrow">{t('home.products.eyebrow')}</span>
+              <h2 className="zn-h2">{t('home.shop.title')}</h2>
+            </div>
+            <div className="zh-head-actions">
+              <button type="button" className="zh-round-btn" onClick={() => scrollProducts(-1)} aria-label={t('home.slides.prev')}>
+                <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+              </button>
+              <button type="button" className="zh-round-btn" onClick={() => scrollProducts(1)} aria-label={t('home.slides.next')}>
+                <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </button>
+              <Link to="/boutique" className="zn-btn zn-btn-ghost">
+                {t('home.shop.cta')}
+              </Link>
+            </div>
+          </div>
+
+          <div className="zh-products-row" ref={productsRef}>
+            {boutiqueProducts.map((p) => (
+              <article className="zh-product" key={p.id}>
+                <div className="zh-product-media">
+                  <img src={p.image} alt={p.name} loading="lazy" />
+                </div>
+                <div className="zh-product-body">
+                  <h3>{p.name}</h3>
+                  <span className="zh-product-price">{p.price}</span>
+                  <button
+                    type="button"
+                    className="zn-btn zn-btn-primary zh-product-btn"
+                    onClick={() => addToCartAndGo(p)}
+                    aria-label={t('cards.addToCartAria', { name: p.name })}
+                  >
+                    <i className="fa-solid fa-cart-plus" aria-hidden="true"></i>
+                    {t('cards.addToCart')}
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* ENGAGEMENTS */}
-      <section className="engagements container">
-        <div className="section-title">{t('home.engagements.sectionTitle')}</div>
-
-        <div className="engagements-grid">
-          <article className="engagement-card">
-            <img src="/images/station1.png" alt={t('home.engagements.quality.title')} />
-            <div className="engagement-content">
-              <h3>{t('home.engagements.quality.title')}</h3>
-              <p>{t('home.engagements.quality.text')}</p>
-            </div>
-          </article>
-
-          <article className="engagement-card">
-            <img src="/images/securite.jpg" alt={t('home.engagements.security.title')} />
-            <div className="engagement-content">
-              <h3>{t('home.engagements.security.title')}</h3>
-              <p>{t('home.engagements.security.text')}</p>
-            </div>
-          </article>
-
-          <article className="engagement-card">
-            <img src="/images/qualite2.jpg" alt={t('home.engagements.responsibility.title')} />
-            <div className="engagement-content">
-              <h3>{t('home.engagements.responsibility.title')}</h3>
-              <p>{t('home.engagements.responsibility.text')}</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      {/* BOUTIQUE */}
-      <section className="shop-section">
-        <div className="shop-title">{t('home.shop.title')}</div>
-
-        <div className="container">
-          <div className="shop-slider-wrapper">
-            <div className="swiper shopSwiper" ref={swiperRef}>
-              <div className="swiper-wrapper">
-                {boutiqueProducts.map((product) => (
-                  <div className="swiper-slide" key={product.id}>
-                    <Link to="/boutique" className="shop-product-card">
-                      {product.discount && <span className="product-discount-badge">{product.discount}</span>}
-                      <img src={product.image} alt={product.name} loading="lazy" />
-                      <h4>{product.name}</h4>
-                      <span className="product-price-row">
-                        {product.oldPrice && <span className="product-old-price">{product.oldPrice}</span>}
-                        <span className="product-price">{product.price}</span>
-                      </span>
-                    </Link>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="shop-prev">
-              <i className="fa-solid fa-chevron-left"></i>
-            </div>
-            <div className="shop-next">
-              <i className="fa-solid fa-chevron-right"></i>
+      <section className="zh-section zh-engagements">
+        <div className="zn-wrap">
+          <div className="zh-head zh-head-center">
+            <div>
+              <span className="zn-eyebrow">ZENER</span>
+              <h2 className="zn-h2">{t('home.engagements.sectionTitle')}</h2>
             </div>
           </div>
 
-          <div className="shop-footer">
-            <Link to="/boutique" className="shop-btn">
-              {t('home.shop.cta')}
-            </Link>
+          <div className="zh-engagements-grid">
+            {engagements.map((e) => (
+              <Reveal as="article" className="zh-engagement" key={e.key}>
+                <div className="zh-engagement-media">
+                  <img src={e.img} alt="" loading="lazy" />
+                  <span className="zh-engagement-icon">
+                    <i className={`fa-solid ${e.icon}`} aria-hidden="true"></i>
+                  </span>
+                </div>
+                <h3>{t(`home.engagements.${e.key}.title`)}</h3>
+                <p>{t(`home.engagements.${e.key}.text`)}</p>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
 
       {/* ACTUALITÉS */}
-      <section className="news-section container">
-        <div className="section-title">{t('home.news.sectionTitle')}</div>
-
-        <div className="news-wrapper">
-          <div className="news-grid">
-            {actualites.slice(0, 3).map((item) => (
-              <article className="news-card" key={item.id}>
-                <span>
-                  {t('home.news.badge')} · {new Date(item.created_at).toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR')}
-                </span>
-                <h3>{pickLang(item.titre, lang)}</h3>
-                <p>{pickLang(item.contenu, lang)}</p>
-                <Link to={`/news/${item.id}`}>
-                  <i className="fa-solid fa-arrow-right"></i>
-                </Link>
-              </article>
-            ))}
+      <section className="zh-section zh-news">
+        <div className="zn-wrap">
+          <div className="zh-head">
+            <h2 className="zn-h2">{t('home.newsBlock.title')}</h2>
+            <Link to="/actualites" className="zn-btn zn-btn-ghost">
+              {t('home.newsBlock.seeAll')}
+              <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </Link>
           </div>
 
-          <div className="news-btn-wrapper">
-            <Link to="/actualites" className="news-btn">
-              {t('home.news.cta')}
-            </Link>
+          <div className="zh-news-grid">
+            {actualites.slice(0, 3).map((item) => (
+              <Reveal as="article" className="zh-news-card" key={item.id}>
+                <Link to={`/news/${item.id}`} className={`zh-news-media${item.poster ? ' is-poster' : ''}`} tabIndex={-1} aria-hidden="true">
+                  <img src={item.image} alt="" loading="lazy" />
+                </Link>
+                <div className="zh-news-body">
+                  <div className="zh-news-meta">
+                    <span className="zn-pill">{pickLang(item.categorie, lang)}</span>
+                    <time dateTime={item.created_at}>{fmtDate(item.created_at)}</time>
+                  </div>
+                  <h3>
+                    <Link to={`/news/${item.id}`}>{pickLang(item.titre, lang)}</Link>
+                  </h3>
+                  <Link to={`/news/${item.id}`} className="zh-news-more">
+                    {t('home.newsBlock.readMore')}
+                    <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                  </Link>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="home-faq container">
-        <div className="section-title">{t('home.faq.sectionTitle')}</div>
+      {/* CARRIÈRES */}
+      <section className="zh-section zh-careers-wrap">
+        <div className="zn-wrap">
+          <Reveal className="zh-careers">
+            <div className="zh-careers-text">
+              <span className="zn-eyebrow zh-eyebrow-light">{t('home.careers.eyebrow')}</span>
+              <h2 className="zn-h2">{t('home.careers.title')}</h2>
+              <p>{t('home.careers.text')}</p>
 
-        <div className="home-faq-list">
-          <FAQSection items={homeFaqs} />
+              <div className="zh-careers-status">
+                <span className="zn-pill zn-pill-green">
+                  {openOffers > 0 ? t('home.careers.openings', { count: openOffers }) : t('home.careers.none')}
+                </span>
+              </div>
+
+              <Link to="/carrieres" className="zn-btn zn-btn-white">
+                {t('home.careers.cta')}
+                <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </Link>
+            </div>
+            <div className="zh-careers-media">
+              <img src="/images/career-team.png" alt="" loading="lazy" />
+            </div>
+          </Reveal>
         </div>
+      </section>
 
-        <div className="home-faq-more">
-          <Link to="/faq" className="news-btn">
-            {t('home.faq.cta')}
-          </Link>
+      {/* FAQ */}
+      <section className="zh-section zh-faq">
+        <div className="zn-wrap zh-faq-grid">
+          <div className="zh-faq-intro">
+            <span className="zn-eyebrow">FAQ</span>
+            <h2 className="zn-h2">{t('home.faq.sectionTitle')}</h2>
+            <Link to="/faq" className="zn-btn zn-btn-primary">
+              {t('home.faq.cta')}
+              <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </Link>
+          </div>
+          <div className="zh-faq-list">
+            <FAQSection items={homeFaqs} />
+          </div>
         </div>
       </section>
     </div>

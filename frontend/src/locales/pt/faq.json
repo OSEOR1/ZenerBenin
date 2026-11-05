@@ -1,0 +1,17 @@
+{
+  "hero": {
+    "badge": "FAQ",
+    "title": "Perguntas frequentes",
+    "description": "Encontre as respostas às perguntas mais frequentes sobre os nossos produtos e serviços."
+  },
+  "search": {
+    "placeholder": "Pesquisar uma pergunta...",
+    "ariaLabel": "Pesquisar na FAQ"
+  },
+  "empty": "Nenhuma pergunta corresponde à sua pesquisa.",
+  "cta": {
+    "title": "Não encontra resposta para a sua pergunta?",
+    "text": "A nossa equipa está à sua disposição para o acompanhar.",
+    "button": "Contacte-nos"
+  }
+}

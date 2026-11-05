@@ -1,0 +1,200 @@
+/* ==========================================================
+   ZENER — Design system de la refonte
+   Couleurs de la marque ZENER (bleu + vert du logo), titres en
+   Outfit, corps en Poppins, boutons "pilule".
+   ========================================================== */
+
+:root{
+    --zn-blue-900:#0a2540;   /* fonds sombres (hero, footer) */
+    --zn-blue-800:#0f3460;
+    --zn-blue-700:#1b60ad;   /* bleu principal du logo */
+    --zn-blue-500:#2f7ecb;
+    --zn-blue-50:#eef5fc;    /* fond teinté des sections */
+
+    --zn-green-600:#7fa82a;
+    --zn-green-500:#9fc63b;  /* vert du logo, accent */
+    --zn-green-50:#f3f8e7;
+
+    --zn-ink:#0c1b33;        /* texte principal */
+    --zn-ink-soft:#4a5a70;   /* texte secondaire */
+    --zn-line:#e3e9f1;
+    --zn-surface:#ffffff;
+    --zn-bg:#f7f9fc;
+
+    --zn-radius-sm:10px;
+    --zn-radius:18px;
+    --zn-radius-lg:28px;
+    --zn-shadow:0 10px 30px rgba(12,27,51,.08);
+    --zn-shadow-lg:0 24px 60px rgba(12,27,51,.16);
+
+    --zn-font-title:'Outfit','Poppins',sans-serif;
+    --zn-font-body:'Poppins',sans-serif;
+}
+
+body{ margin:0; }
+
+.client-app{
+    background:var(--zn-bg);
+    color:var(--zn-ink);
+    font-family:var(--zn-font-body);
+}
+
+.client-app .zn-wrap{
+    width:100%;
+    max-width:1240px;
+    margin:0 auto;
+    padding:0 24px;
+}
+
+@media(max-width:576px){
+    .client-app .zn-wrap{ padding:0 16px; }
+}
+
+/* ---------- Boutons ---------- */
+
+.client-app .zn-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    min-height:46px;
+    padding:0 24px;
+    border-radius:999px;
+    border:1.5px solid transparent;
+    font-family:var(--zn-font-body);
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:.2px;
+    text-decoration:none;
+    white-space:nowrap;
+    cursor:pointer;
+    transition:background .22s ease, color .22s ease, border-color .22s ease, box-shadow .22s ease, transform .18s ease;
+}
+
+.client-app .zn-btn:hover{ transform:translateY(-1px); }
+.client-app .zn-btn i{ font-size:12px; transition:transform .2s ease; }
+.client-app .zn-btn:hover i{ transform:translateX(3px); }
+
+.client-app .zn-btn-primary{
+    background:var(--zn-blue-700);
+    color:#fff;
+}
+.client-app .zn-btn-primary:hover{
+    background:var(--zn-blue-800);
+    box-shadow:0 10px 24px rgba(27,96,173,.3);
+}
+
+.client-app .zn-btn-accent{
+    background:var(--zn-green-500);
+    color:var(--zn-blue-900);
+}
+.client-app .zn-btn-accent:hover{
+    background:#b0d64e;
+    box-shadow:0 10px 24px rgba(159,198,59,.35);
+}
+
+.client-app .zn-btn-light{
+    background:rgba(255,255,255,.1);
+    border-color:rgba(255,255,255,.45);
+    color:#fff;
+    backdrop-filter:blur(6px);
+}
+.client-app .zn-btn-light:hover{
+    background:#fff;
+    color:var(--zn-blue-900);
+}
+
+.client-app .zn-btn-ghost{
+    background:var(--zn-blue-50);
+    color:var(--zn-blue-700);
+}
+.client-app .zn-btn-ghost:hover{
+    background:var(--zn-blue-700);
+    color:#fff;
+}
+
+.client-app .zn-btn-white{
+    background:#fff;
+    color:var(--zn-blue-900);
+    box-shadow:0 1px 4px rgba(0,0,0,.08);
+    border-radius:var(--zn-radius-sm);
+}
+.client-app .zn-btn-white:hover{ box-shadow:var(--zn-shadow); }
+
+.client-app .zn-btn:focus-visible,
+.client-app .zn-icon-btn:focus-visible{
+    outline:3px solid var(--zn-green-500);
+    outline-offset:2px;
+}
+
+/* ---------- Titres de section ---------- */
+
+.client-app .zn-eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:14px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:1.6px;
+    text-transform:uppercase;
+    color:var(--zn-blue-700);
+}
+.client-app .zn-eyebrow::before{
+    content:"";
+    width:22px;
+    height:3px;
+    border-radius:3px;
+    background:var(--zn-green-500);
+}
+
+.client-app .zn-h2{
+    font-family:var(--zn-font-title);
+    font-size:clamp(30px, 3.6vw, 46px);
+    font-weight:800;
+    line-height:1.08;
+    letter-spacing:-1px;
+    color:var(--zn-ink);
+}
+.client-app .zn-h2 .zn-accent{ color:var(--zn-blue-700); }
+
+.client-app .zn-lead{
+    font-size:16px;
+    line-height:1.8;
+    color:var(--zn-ink-soft);
+}
+
+.client-app .zn-pill{
+    display:inline-flex;
+    align-items:center;
+    padding:5px 12px;
+    border-radius:999px;
+    font-size:11px;
+    font-weight:700;
+    line-height:1;
+    letter-spacing:.3px;
+    background:var(--zn-blue-50);
+    color:var(--zn-blue-700);
+}
+
+.client-app .zn-pill-green{
+    background:var(--zn-green-500);
+    color:var(--zn-blue-900);
+}
+
+/* Apparition au scroll */
+.client-app .zn-reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity .7s ease, transform .7s ease;
+}
+.client-app .zn-reveal.is-visible{
+    opacity:1;
+    transform:none;
+}
+
+@media (prefers-reduced-motion: reduce){
+    .client-app .zn-reveal{ opacity:1; transform:none; transition:none; }
+    .client-app .zn-btn,
+    .client-app .zn-btn i{ transition:none; }
+}

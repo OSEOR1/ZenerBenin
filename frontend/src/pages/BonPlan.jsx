@@ -1,235 +1,165 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import PageHero from '../components/PageHero.jsx';
+import Reveal from '../components/Reveal.jsx';
 import './BonPlan.css';
+
+/** Fenêtre modale simple : fond cliquable, touche Échap, focus sur le bouton fermer. */
+function Modal({ open, onClose, label, closeLabel, className = '', children }) {
+  const closeRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    closeRef.current?.focus();
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
+  if (!open) return null;
+
+  return (
+    <div className="bp-modal-bg" onClick={onClose}>
+      <div
+        className={`bp-modal ${className}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label={label}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button type="button" className="bp-modal-close" onClick={onClose} aria-label={closeLabel} ref={closeRef}>
+          <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+        {children}
+      </div>
+    </div>
+  );
+}
 
 function BonPlan() {
   const { t } = useTranslation();
   const [lightbox, setLightbox] = useState(null); // { image, title } | null
   const [zencardOpen, setZencardOpen] = useState(false);
 
-  const galleryItems = [
-    { img: '/images/zencard_pub2.jpg', alt: t('bonPlan.gallery.items.pub2.alt'), title: t('bonPlan.gallery.items.pub2.title') },
-    { img: '/images/zencard_pub3.jpg', alt: t('bonPlan.gallery.items.pub3.alt'), title: t('bonPlan.gallery.items.pub3.title') },
-    { img: '/images/zencard_pub5.jpg', alt: t('bonPlan.gallery.items.pub5.alt'), title: t('bonPlan.gallery.items.pub5.title') },
-    { img: '/images/zencard_pub5b.jpg', alt: t('bonPlan.gallery.items.pub5b.alt'), title: t('bonPlan.gallery.items.pub5b.title') },
-    { img: '/images/zencard_pub6.jpg', alt: t('bonPlan.gallery.items.pub6.alt'), title: t('bonPlan.gallery.items.pub6.title') },
-    { img: '/images/zencard_pub6b.jpg', alt: t('bonPlan.gallery.items.pub6b.alt'), title: t('bonPlan.gallery.items.pub6b.title') },
-    { img: '/images/zencard_pub7.jpg', alt: t('bonPlan.gallery.items.pub7.alt'), title: t('bonPlan.gallery.items.pub7.title') },
-    { img: '/images/zencard_product.jpg', alt: t('bonPlan.gallery.items.product.alt'), title: t('bonPlan.gallery.items.product.title') },
-  ];
+  const galleryItems = ['pub2', 'pub3', 'pub5', 'pub5b', 'pub6', 'pub6b', 'pub7', 'product'].map((key) => ({
+    key,
+    img: key === 'product' ? '/images/zencard_product.jpg' : `/images/zencard_${key}.jpg`,
+    alt: t(`bonPlan.gallery.items.${key}.alt`),
+    title: t(`bonPlan.gallery.items.${key}.title`),
+  }));
+
+  // Le texte du bouton contient un emoji (💳) dans les traductions : on le retire,
+  // l'icône est déjà affichée à côté.
+  const rechargeLabel = t('bonPlan.hero.cta').replace(/^[^\p{L}]+/u, '');
 
   return (
     <div className="page-bonplan">
-      {/* ANNIVERSAIRE */}
-      <div className="anniv-banner">
-        <div className="container">
-          <div className="anniv-inner">
-            <div className="anniv-badge">{t('bonPlan.anniv.badge')}</div>
+      <PageHero
+        image="/images/zencard_pub7.jpg"
+        eyebrow={t('bonPlan.hero.tag')}
+        title={`${t('bonPlan.hero.titleLine1')} ${t('bonPlan.hero.titleAmp')} ${t('bonPlan.hero.titleLine2')}`}
+        text={t('bonPlan.hero.text')}
+        current={t('nav.bonPlan')}
+      >
+        <button type="button" className="zn-btn zn-btn-accent" onClick={() => setZencardOpen(true)}>
+          <i className="fa-solid fa-credit-card" aria-hidden="true"></i>
+          {rechargeLabel}
+        </button>
+        <Link to="/zencard" className="zn-btn zn-btn-light">
+          {t('nav.zencard')}
+        </Link>
+      </PageHero>
 
-            <div className="anniv-text">
+      {/* BANDEAU ANNIVERSAIRE */}
+      <section className="bp-anniv-wrap">
+        <div className="zn-wrap">
+          <div className="bp-anniv">
+            <span className="bp-anniv-badge">{t('bonPlan.anniv.badge')}</span>
+            <p>
               {t('bonPlan.anniv.textBefore')} <strong>{t('bonPlan.anniv.textStrong')}</strong>{' '}
               {t('bonPlan.anniv.textAfter')}
-            </div>
+            </p>
           </div>
         </div>
-      </div>
+      </section>
 
-      <main>
-        {/* HERO */}
-        <section className="hero-section">
-          <div className="container">
-            <div className="hero-tag">{t('bonPlan.hero.tag')}</div>
-
-            <h1 className="hero-title">
-              {t('bonPlan.hero.titleLine1')}
-              <span>{t('bonPlan.hero.titleAmp')}</span>
-              {t('bonPlan.hero.titleLine2')}
-            </h1>
-
-            <p className="hero-text">{t('bonPlan.hero.text')}</p>
-
-            <button className="hero-btn" onClick={() => setZencardOpen(true)}>
-              {t('bonPlan.hero.cta')}
-            </button>
+      {/* GALERIE */}
+      <section className="zp-section">
+        <div className="zn-wrap">
+          <div className="zp-head zp-head--center">
+            <span className="zn-eyebrow">{t('bonPlan.section.tag')}</span>
+            <h2 className="zn-h2">{t('bonPlan.section.title')}</h2>
           </div>
-        </section>
 
-        {/* SECTION */}
-        <section className="bonsplans-section">
-          <div className="container">
-            <div style={{ textAlign: 'center' }}>
-              <span className="section-tag">{t('bonPlan.section.tag')}</span>
-              <h2 className="section-title">{t('bonPlan.section.title')}</h2>
-            </div>
-
-            <div className="bp-grid">
-              {galleryItems.map((item) => (
-                <div
-                  className="bp-card"
-                  key={item.img}
+          <div className="bp-grid">
+            {galleryItems.map((item) => (
+              <Reveal as="article" className="bp-card" key={item.key}>
+                <button
+                  type="button"
+                  className="bp-card-media"
                   onClick={() => setLightbox({ image: item.img, title: item.title })}
+                  aria-label={`${item.title} — ${t('bonPlan.gallery.enlarge').replace(/^[^\p{L}]+/u, '')}`}
                 >
-                  <span className="bp-badge">{t('bonPlan.gallery.badge')}</span>
-
-                  <img src={item.img} className="bp-img" alt={item.alt} />
-
-                  <div className="bp-overlay">
-                    <span style={{ color: 'white', fontSize: '13px', fontWeight: 600 }}>
-                      {t('bonPlan.gallery.enlarge')}
-                    </span>
-                  </div>
-
-                  <div className="bp-footer">
-                    <span className="bp-name">{item.title}</span>
-                  </div>
+                  <img src={item.img} alt={item.alt} loading="lazy" />
+                  <span className="bp-card-zoom" aria-hidden="true">
+                    <i className="fa-solid fa-magnifying-glass-plus"></i>
+                  </span>
+                </button>
+                <div className="bp-card-body">
+                  <span className="zn-pill">{t('bonPlan.gallery.badge')}</span>
+                  <h3>{item.title}</h3>
                 </div>
-              ))}
+              </Reveal>
+            ))}
 
-              {/* CARD TEXTE */}
-              <div className="bp-text-card">
-                <div
-                  style={{
-                    width: '44px',
-                    height: '44px',
-                    background: 'var(--gold-pale)',
-                    borderRadius: '12px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontSize: '20px',
-                    marginBottom: '14px',
-                  }}
-                >
-                  💡
-                </div>
-
-                <span
-                  style={{
-                    display: 'inline-block',
-                    background: 'var(--gold)',
-                    color: 'white',
-                    fontSize: '10px',
-                    fontWeight: 800,
-                    padding: '4px 10px',
-                    borderRadius: '20px',
-                    marginBottom: '12px',
-                  }}
-                >
-                  {t('bonPlan.textCard.badge')}
-                </span>
-
-                <h3
-                  style={{
-                    fontSize: '16px',
-                    fontWeight: 700,
-                    color: 'var(--blue-deep)',
-                    marginBottom: '10px',
-                  }}
-                >
-                  {t('bonPlan.textCard.title')}
-                </h3>
-
-                <p
-                  style={{
-                    fontSize: '13px',
-                    color: 'var(--gray)',
-                    lineHeight: 1.7,
-                    marginBottom: '16px',
-                  }}
-                >
-                  {t('bonPlan.textCard.text')}
-                </p>
-
-                <a
-                  href="#"
-                  style={{
-                    color: 'var(--blue-mid)',
-                    fontWeight: 700,
-                    textDecoration: 'none',
-                    fontSize: '13px',
-                  }}
-                >
-                  {t('bonPlan.textCard.link')}
-                </a>
-              </div>
-            </div>
+            {/* carte texte (partenaire) */}
+            <Reveal as="article" className="bp-text-card">
+              <span className="zp-card-icon">
+                <i className="fa-solid fa-lightbulb" aria-hidden="true"></i>
+              </span>
+              <span className="zn-pill zn-pill-green">{t('bonPlan.textCard.badge')}</span>
+              <h3>{t('bonPlan.textCard.title')}</h3>
+              <p>{t('bonPlan.textCard.text')}</p>
+            </Reveal>
           </div>
-        </section>
-      </main>
+        </div>
+      </section>
 
-      {/* LIGHTBOX */}
-      <div
-        id="lb-modal"
-        className="lb-bg"
-        style={{ display: lightbox ? 'flex' : 'none' }}
-        onClick={() => setLightbox(null)}
+      <Modal
+        open={Boolean(lightbox)}
+        onClose={() => setLightbox(null)}
+        label={lightbox?.title}
+        closeLabel={t('careers.jobDetail.success.close')}
+        className="bp-lightbox"
       >
-        <div
-          style={{
-            position: 'relative',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            maxWidth: '640px',
-            width: '94%',
-          }}
-          onClick={(e) => e.stopPropagation()}
-        >
-          <button className="lb-close" onClick={() => setLightbox(null)}>
-            {t('bonPlan.lightbox.close')}
-          </button>
+        {lightbox && (
+          <>
+            <img src={lightbox.image} alt="" />
+            <p>{lightbox.title}</p>
+          </>
+        )}
+      </Modal>
 
-          <img id="lb-img" src={lightbox?.image || undefined} alt="" className="lb-img" />
-
-          <div
-            id="lb-title"
-            style={{ color: 'white', marginTop: '16px', fontSize: '14px', fontWeight: 600, textAlign: 'center' }}
-          >
-            {lightbox?.title || ''}
-          </div>
-        </div>
-      </div>
-
-      {/* MODAL ZENCARD */}
-      <div id="zencard-modal" className="zc-modal-bg" style={{ display: zencardOpen ? 'flex' : 'none' }}>
-        <div className="zc-modal-box">
-          <button className="zc-close" onClick={() => setZencardOpen(false)}>
-            {t('bonPlan.zencardModal.close')}
-          </button>
-
-          <div
-            style={{
-              width: '72px',
-              height: '72px',
-              margin: '0 auto 22px',
-              borderRadius: '20px',
-              background: 'linear-gradient(135deg,var(--gold),#c9990f)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: '32px',
-            }}
-          >
-            💳
-          </div>
-
-          <h2
-            style={{
-              fontFamily: "'Playfair Display',serif",
-              fontSize: '24px',
-              fontWeight: 700,
-              color: 'var(--blue-deep)',
-              marginBottom: '10px',
-            }}
-          >
-            {t('bonPlan.zencardModal.title')}
-          </h2>
-
-          <p style={{ fontSize: '14px', color: 'var(--gray)', lineHeight: 1.7 }}>
-            {t('bonPlan.zencardModal.text')}
-          </p>
-        </div>
-      </div>
+      <Modal
+        open={zencardOpen}
+        onClose={() => setZencardOpen(false)}
+        label={t('bonPlan.zencardModal.title')}
+        closeLabel={t('careers.jobDetail.success.close')}
+        className="bp-info"
+      >
+        <span className="bp-info-icon">
+          <i className="fa-solid fa-credit-card" aria-hidden="true"></i>
+        </span>
+        <h2>{t('bonPlan.zencardModal.title')}</h2>
+        <p>{t('bonPlan.zencardModal.text')}</p>
+        <Link to="/zencard" className="zn-btn zn-btn-primary">
+          {t('nav.zencard')}
+          <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </Link>
+      </Modal>
     </div>
   );
 }

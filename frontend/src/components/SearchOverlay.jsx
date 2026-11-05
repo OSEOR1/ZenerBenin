@@ -35,9 +35,17 @@ function SearchOverlay({ open, onClose, triggerRef }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedQuery, i18n.language]);
 
+  // Ne rend le focus au bouton loupe qu'après une vraie fermeture,
+  // pas au premier rendu (sinon la page vole le focus au chargement).
+  const wasOpen = useRef(false);
   useEffect(() => {
-    if (open) inputRef.current?.focus();
-    else triggerRef?.current?.focus();
+    if (open) {
+      wasOpen.current = true;
+      inputRef.current?.focus();
+    } else if (wasOpen.current) {
+      wasOpen.current = false;
+      triggerRef?.current?.focus();
+    }
   }, [open, triggerRef]);
 
   useEffect(() => {

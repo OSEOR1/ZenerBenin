@@ -1,400 +1,119 @@
-/* HERO */
+/* ======================================
+   ZENCARD
+====================================== */
 
-.page-zencard .zencard-hero{
-    position:relative;
-    height:500px;
-    background: url("/images/about-hero.png") center center/cover no-repeat;
+.client-app .zc-benefits{
+    display:grid;
+    grid-template-columns:.9fr 1.1fr;
+    gap:64px;
+    align-items:center;
 }
 
-.page-zencard .zencard-overlay{
+.client-app .zc-benefits .zp-head{ margin-bottom:28px; }
+.client-app .zc-benefits .zp-card{ padding:24px; }
+.client-app .zc-benefits .zp-card-icon{ margin-bottom:16px; }
+
+/* ---------- Formulaire ---------- */
+
+.client-app .zc-form-layout{
+    display:grid;
+    grid-template-columns:.75fr 1.25fr;
+    gap:56px;
+    align-items:start;
+}
+
+.client-app .zc-form-intro{
+    position:sticky;
+    top:110px;
+}
+
+.client-app .zc-form-intro .zp-checklist{ margin-top:36px; }
+
+/* carte dessinée en CSS */
+.client-app .zc-card-visual{
+    position:relative;
+    display:block;
+    width:100%;
+    max-width:380px;
+    aspect-ratio:1.586;
+    padding:26px;
+    border-radius:22px;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(159,198,59,.55), transparent 45%),
+        linear-gradient(135deg, var(--zn-blue-700), var(--zn-blue-900));
+    color:#fff;
+    box-shadow:0 30px 60px rgba(10,37,64,.35);
+    transform:rotate(-4deg);
+    overflow:hidden;
+}
+
+.client-app .zc-card-visual::after{
+    content:"";
     position:absolute;
-    inset:0;
-    background:rgba(27,96,173,.80);
-}
-
-.page-zencard .zencard-content{
-    position:relative;
-    z-index:2;
-    color:white;
-    padding-top:100px;
-    max-width:700px;
-}
-
-.page-zencard .zencard-badge{
-    display:inline-block;
-    background:#9fc63b;
-    color:white;
-    padding:10px 20px;
-    font-weight:600;
-}
-
-.page-zencard .zencard-content h1{
-    font-size:60px;
-    margin:25px 0;
-    font-weight:800;
-}
-
-.page-zencard .zencard-content p{
-    font-size:18px;
-    line-height:1.8;
-}
-
-/* AVANTAGES */
-
-.page-zencard .benefits-section{
-    padding:100px 0;
-}
-
-.page-zencard .section-heading{
-    text-align:center;
-    margin-bottom:60px;
-}
-
-.page-zencard .section-heading h2{
-    font-size:42px;
-    color:#1b60ad;
-}
-
-.page-zencard .benefits-layout{
-    display:grid;
-    grid-template-columns:0.9fr 1.3fr;
-    gap:50px;
-    align-items:center;
-}
-
-.page-zencard .benefits-image img{
-    width:100%;
-    border-radius:10px;
-}
-
-.page-zencard .benefits-grid{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:25px;
-}
-
-.page-zencard .benefit-card{
-    background:white;
-    padding:35px;
-    text-align:center;
-    box-shadow:0 10px 30px rgba(0,0,0,.08);
-    transition:.3s;
-}
-
-.page-zencard .benefit-card:hover{
-    transform:translateY(-8px);
-}
-
-.page-zencard .benefit-card h3{
-    color:#1b60ad;
-    margin-bottom:15px;
-}
-
-/* ETAPES */
-
-.page-zencard .steps-section{
-    background:#f5f8fb;
-    padding:100px 0;
-}
-
-.page-zencard .steps-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:30px;
-}
-
-.page-zencard .step-card{
-    background:white;
-    padding:40px;
-    text-align:center;
-    border-top:5px solid #9fc63b;
-}
-
-.page-zencard .step-number{
-    width:70px;
-    height:70px;
+    right:-50px;
+    bottom:-70px;
+    width:200px;
+    height:200px;
     border-radius:50%;
-    background:#1b60ad;
-    color:white;
-    font-size:28px;
-    font-weight:700;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    margin:0 auto 20px;
+    border:34px solid rgba(255,255,255,.08);
 }
 
-/* FORMULAIRE */
-
-.page-zencard .form-section{
-    padding:100px 0;
-}
-
-.page-zencard .form-wrapper{
-    max-width:850px;
-    margin:auto;
-    background:white;
-    padding:50px;
-    box-shadow:0 10px 30px rgba(0,0,0,.08);
+.client-app .zc-card-chip{
+    position:absolute;
+    left:26px;
+    top:30%;
+    width:46px;
+    height:34px;
     border-radius:8px;
+    background:linear-gradient(135deg, #f3d77a, #c9a23c);
 }
 
-.page-zencard .form-wrapper h2{
-    text-align:center;
-    color:#1b60ad;
-    margin-bottom:40px;
+.client-app .zc-card-brand{
+    position:absolute;
+    right:26px;
+    top:22px;
+    font-family:var(--zn-font-title);
+    font-size:22px;
+    font-weight:800;
+    letter-spacing:-.5px;
 }
 
-.page-zencard .form-grid{
+.client-app .zc-card-number{
+    position:absolute;
+    left:26px;
+    bottom:54px;
+    font-family:var(--zn-font-title);
+    font-size:18px;
+    letter-spacing:2px;
+}
+
+.client-app .zc-card-name{
+    position:absolute;
+    left:26px;
+    bottom:24px;
+    font-size:12px;
+    letter-spacing:1.6px;
+    opacity:.8;
+}
+
+/* ---------- FAQ ---------- */
+
+.client-app .zc-faq{
     display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:20px;
+    grid-template-columns:.8fr 1.2fr;
+    gap:56px;
+    align-items:start;
 }
 
-.page-zencard .form-group{
-    display:flex;
-    flex-direction:column;
-}
+.client-app .zc-faq-more{ margin-top:24px; }
 
-.page-zencard .form-group.full{
-    grid-column:span 2;
-}
-
-.page-zencard .form-group label{
-    margin-bottom:8px;
-    font-weight:600;
-}
-
-.page-zencard .form-group input,
-.page-zencard .form-group select{
-    width:100%;
-    min-width:0;
-    height:55px;
-    padding:0 15px;
-    border:1px solid #ddd;
-    border-radius:5px;
-}
-
-.page-zencard .submit-btn{
-    margin-top:30px;
-    width:220px;
-    height:58px;
-    border:none;
-    border-radius:50px;
-    background:#9fc63b;
-    color:white;
-    font-weight:600;
-    cursor:pointer;
-}
-
-/* FAQ */
-
-.page-zencard .zencard-faq{
-    padding:100px 0;
-    background:#f5f8fb;
-}
-
-.page-zencard .zencard-faq-list{
-    max-width:850px;
-    margin:0 auto 30px;
-}
-
-.page-zencard .zencard-faq-more{
-    text-align:center;
-}
-
-.page-zencard .zencard-faq-more a{
-    color:#1b60ad;
-    font-weight:600;
-    text-decoration:none;
-}
-
-.page-zencard .zencard-faq-more a:hover{
-    color:#9fc63b;
-}
-
-.page-zencard .accordion{
-    display:flex;
-    flex-direction:column;
-    gap:16px;
-}
-
-.page-zencard .accordion-item{
-    background:white;
-    border-radius:14px;
-    box-shadow:0 8px 25px rgba(0,0,0,.06);
-    overflow:hidden;
-}
-
-.page-zencard .accordion-question{
-    width:100%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:15px;
-
-    padding:20px 24px;
-
-    background:none;
-    border:none;
-
-    text-align:left;
-    cursor:pointer;
-
-    font-size:15px;
-    font-weight:700;
-    color:#1b60ad;
-    font-family:inherit;
-}
-
-.page-zencard .accordion-question i{
-    transition:.3s;
-    color:#9fc63b;
-    flex-shrink:0;
-}
-
-.page-zencard .accordion-item.open .accordion-question i{
-    transform:rotate(180deg);
-}
-
-.page-zencard .accordion-answer{
-    max-height:0;
-    overflow:hidden;
-    transition:max-height .3s ease;
-}
-
-.page-zencard .accordion-item.open .accordion-answer{
-    max-height:300px;
-}
-
-.page-zencard .accordion-answer-inner{
-    padding:0 24px 22px;
-    color:#555;
-    line-height:1.8;
-}
-
-/* CTA */
-
-.page-zencard .zencard-cta{
-    padding:100px 0;
-    background:#1b60ad;
-    color:white;
-    text-align:center;
-}
-
-.page-zencard .zencard-cta h2{
-    font-size:46px;
-    margin-bottom:20px;
-}
-
-.page-zencard .cta-btn{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    width:220px;
-    height:58px;
-    margin-top:30px;
-    background:#9fc63b;
-    color:white;
-    border-radius:50px;
-    text-decoration:none;
-    font-weight:600;
-}
-
-/* MOBILE */
-
-@media(max-width:992px){
-
-    .page-zencard .zencard-hero{
-        height:auto;
-        min-height:400px;
+@media(max-width:991px){
+    .client-app .zc-benefits,
+    .client-app .zc-form-layout,
+    .client-app .zc-faq{
+        grid-template-columns:1fr;
+        gap:40px;
     }
-
-    .page-zencard .zencard-content{
-        padding:80px 0 60px;
-    }
-
-    .page-zencard .benefits-section,
-    .page-zencard .steps-section,
-    .page-zencard .form-section,
-    .page-zencard .zencard-faq,
-    .page-zencard .zencard-cta{
-        padding:70px 0;
-    }
-
-    .page-zencard .benefits-layout{
-        grid-template-columns:minmax(0,1fr);
-        gap:35px;
-    }
-}
-
-@media(max-width:900px){
-
-    .page-zencard .steps-grid,
-    .page-zencard .form-grid{
-        grid-template-columns:minmax(0,1fr);
-    }
-
-    .page-zencard .form-group.full{
-        grid-column:auto;
-    }
-
-    .page-zencard .zencard-content h1{
-        font-size:42px;
-    }
-
-    .page-zencard .form-wrapper{
-        padding:35px;
-    }
-}
-
-@media(max-width:576px){
-
-    .page-zencard .zencard-content h1{
-        font-size:28px;
-        margin:18px 0;
-    }
-
-    .page-zencard .zencard-content p{
-        font-size:15px;
-    }
-
-    .page-zencard .benefits-section,
-    .page-zencard .steps-section,
-    .page-zencard .form-section,
-    .page-zencard .zencard-faq,
-    .page-zencard .zencard-cta{
-        padding:50px 0;
-    }
-
-    .page-zencard .benefits-grid{
-        grid-template-columns:minmax(0,1fr);
-    }
-
-    .page-zencard .accordion-question{
-        padding:16px 18px;
-        font-size:14px;
-    }
-
-    .page-zencard .accordion-answer-inner{
-        padding:0 18px 18px;
-        font-size:14px;
-    }
-
-    .page-zencard .section-heading h2{
-        font-size:28px;
-    }
-
-    .page-zencard .form-wrapper{
-        padding:22px;
-    }
-
-    .page-zencard .zencard-cta h2{
-        font-size:28px;
-    }
-
-    .page-zencard .submit-btn,
-    .page-zencard .cta-btn{
-        width:100%;
-    }
+    .client-app .zc-form-intro{ position:static; }
+    .client-app .zc-card-visual{ margin:0 auto; }
 }

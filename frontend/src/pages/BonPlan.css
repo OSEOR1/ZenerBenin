@@ -1,759 +1,259 @@
-:root{
+/* ======================================
+   BONS PLANS
+====================================== */
 
-    --primary:#1b60ad;
-    --primary-dark:#154c89;
-
-    --secondary:#9fc63b;
-    --secondary-dark:#85ab2e;
-
-    --blue-light:#2f7ecb;
-    --blue-pale:#eef5fc;
-
-    --dark:#163b68;
-    --text:#666666;
-
-    --white:#ffffff;
-    --light:#f5f8fb;
-
-    --border:#e7edf5;
-
-    --shadow:0 10px 30px rgba(0,0,0,.08);
-    --shadow-hover:0 20px 45px rgba(27,96,173,.12);
-
+/* bandeau anniversaire, posé sur le bas du hero */
+.client-app .bp-anniv-wrap{
+    position:relative;
+    z-index:2;
+    margin-top:-34px;
 }
 
-/* =========================
-BASE
-========================= */
-
-.page-bonplan *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-.page-bonplan{
-    display:block;
-    background:var(--light);
-    color:var(--text);
-}
-
-.page-bonplan .container{
-    max-width:1280px;
-    margin:auto;
-    padding:0 24px;
-}
-
-/* =========================
-ANIMATIONS
-========================= */
-
-@keyframes fadeUp{
-
-    from{
-        opacity:0;
-        transform:translateY(30px);
-    }
-
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
-}
-
-@keyframes scaleIn{
-
-    from{
-        opacity:0;
-        transform:scale(.95);
-    }
-
-    to{
-        opacity:1;
-        transform:scale(1);
-    }
-}
-
-/* =========================
-TOP BANNER
-========================= */
-
-.page-bonplan .anniv-banner{
-
-    background:linear-gradient(
-        90deg,
-        var(--primary),
-        var(--blue-light),
-        var(--primary)
-    );
-
-    padding:15px 0;
-}
-
-.page-bonplan .anniv-inner{
-
+.client-app .bp-anniv{
     display:flex;
     align-items:center;
-    justify-content:center;
-    gap:15px;
-    flex-wrap:wrap;
+    gap:20px;
+    padding:18px 26px;
+    border-radius:var(--zn-radius-lg);
+    background:#fff;
+    box-shadow:var(--zn-shadow-lg);
 }
 
-.page-bonplan .anniv-badge{
-
-    background:var(--secondary);
-
-    color:white;
-
-    padding:8px 18px;
-
-    border-radius:50px;
-
-    font-size:11px;
+.client-app .bp-anniv-badge{
+    flex-shrink:0;
+    padding:10px 18px;
+    border-radius:999px;
+    background:var(--zn-green-500);
+    color:var(--zn-blue-900);
+    font-family:var(--zn-font-title);
+    font-size:16px;
     font-weight:800;
-
-    letter-spacing:.12em;
 }
 
-.page-bonplan .anniv-text{
-
-    color:white;
-    font-size:14px;
-}
-
-/* =========================
-HERO
-========================= */
-
-.page-bonplan .hero-section{
-
-    position:relative;
-
-    padding:120px 0;
-
-    text-align:center;
-
-    background:
-    linear-gradient(
-        rgba(27,96,173,.88),
-        rgba(27,96,173,.92)
-    ),
-    url("/images/hero.jpg");
-
-    background-size:cover;
-    background-position:center;
-}
-
-.page-bonplan .hero-tag{
-
-    display:inline-block;
-
-    padding:10px 22px;
-
-    border-radius:50px;
-
-    background:rgba(255,255,255,.15);
-
-    border:1px solid rgba(255,255,255,.25);
-
-    color:white;
-
-    font-size:12px;
-    font-weight:700;
-
-    letter-spacing:.15em;
-
-    margin-bottom:25px;
-}
-
-.page-bonplan .hero-title{
-
-    font-size:clamp(42px,6vw,68px);
-
-    color:white;
-
-    font-weight:800;
-
-    line-height:1.1;
-
-    margin-bottom:20px;
-}
-
-.page-bonplan .hero-title span{
-    color:var(--secondary);
-}
-
-.page-bonplan .hero-text{
-
-    max-width:700px;
-
-    margin:0 auto 40px;
-
-    color:rgba(255,255,255,.92);
-
-    line-height:1.8;
-}
-
-.page-bonplan .hero-btn{
-
-    display:inline-flex;
-
-    align-items:center;
-    justify-content:center;
-
-    gap:10px;
-
-    padding:18px 38px;
-
-    border:none;
-
-    border-radius:50px;
-
-    background:var(--secondary);
-
-    color:white;
-
+.client-app .bp-anniv p{
     font-size:15px;
-    font-weight:700;
-
-    cursor:pointer;
-
-    transition:.35s;
+    line-height:1.6;
+    color:var(--zn-ink-soft);
 }
 
-.page-bonplan .hero-btn:hover{
+.client-app .bp-anniv strong{ color:var(--zn-blue-700); }
 
-    background:var(--secondary-dark);
+/* ---------- Galerie ---------- */
 
-    transform:translateY(-4px);
-
-    box-shadow:
-    0 18px 40px rgba(159,198,59,.35);
-}
-
-/* =========================
-SECTION
-========================= */
-
-.page-bonplan .bonsplans-section{
-
-    padding:100px 0;
-}
-
-.page-bonplan .section-tag{
-
-    display:inline-block;
-
-    padding:8px 18px;
-
-    border-radius:50px;
-
-    background:rgba(159,198,59,.15);
-
-    color:var(--secondary-dark);
-
-    font-size:11px;
-
-    font-weight:800;
-
-    letter-spacing:.12em;
-
-    text-transform:uppercase;
-
-    margin-bottom:18px;
-}
-
-.page-bonplan .section-title{
-
-    color:#fff;
-
-    font-size:42px;
-
-    font-weight:800;
-
-    margin-bottom:15px;
-}
-
-/* =========================
-GRID
-========================= */
-
-.page-bonplan .bp-grid{
-
-    margin-top:60px;
-
+.client-app .bp-grid{
     display:grid;
-
-    grid-template-columns:
-    repeat(auto-fit,minmax(280px,1fr));
-
-    gap:28px;
+    grid-template-columns:repeat(3, 1fr);
+    gap:24px;
 }
 
-/* =========================
-CARD IMAGE
-========================= */
-
-.page-bonplan .bp-card{
-
-    position:relative;
-
-    background:white;
-
-    border-radius:20px;
-
+.client-app .bp-card{
+    display:flex;
+    flex-direction:column;
+    border-radius:var(--zn-radius-lg);
+    background:#fff;
+    border:1px solid var(--zn-line);
     overflow:hidden;
-
-    border:1px solid var(--border);
-
-    box-shadow:var(--shadow);
-
-    transition:.35s;
-
-    cursor:pointer;
+    transition:box-shadow .25s ease;
 }
 
-.page-bonplan .bp-card:hover{
+.client-app .bp-card:hover{ box-shadow:var(--zn-shadow); }
 
-    transform:translateY(-8px);
-
-    box-shadow:var(--shadow-hover);
-}
-
-.page-bonplan .bp-img{
-
-    width:100%;
-
-    aspect-ratio:3/4;
-
-    object-fit:cover;
-
+.client-app .bp-card-media{
+    position:relative;
     display:block;
-}
-
-.page-bonplan .bp-overlay{
-
-    position:absolute;
-
-    inset:0;
-
-    background:linear-gradient(
-        to top,
-        rgba(0,0,0,.7),
-        transparent
-    );
-
-    display:flex;
-
-    align-items:flex-end;
-
-    padding:25px;
-
-    opacity:0;
-
-    transition:.3s;
-}
-
-.page-bonplan .bp-card:hover .bp-overlay{
-    opacity:1;
-}
-
-.page-bonplan .bp-badge{
-
-    position:absolute;
-
-    top:15px;
-    left:15px;
-
-    background:var(--secondary);
-
-    color:white;
-
-    padding:7px 14px;
-
-    border-radius:30px;
-
-    font-size:10px;
-
-    font-weight:800;
-
-    letter-spacing:.12em;
-}
-
-.page-bonplan .bp-footer{
-
-    padding:18px 20px;
-}
-
-.page-bonplan .bp-name{
-
-    color:var(--primary);
-
-    font-size:15px;
-
-    font-weight:700;
-}
-
-/* =========================
-TEXT CARD
-========================= */
-
-.page-bonplan .bp-text-card{
-
-    background:white;
-
-    padding:30px;
-
-    border-radius:20px;
-
-    border:1px solid var(--border);
-
-    box-shadow:var(--shadow);
-
-    transition:.35s;
-}
-
-.page-bonplan .bp-text-card:hover{
-
-    transform:translateY(-6px);
-
-    box-shadow:var(--shadow-hover);
-}
-
-.page-bonplan .bp-icon{
-
-    width:60px;
-    height:60px;
-
-    border-radius:16px;
-
-    background:rgba(159,198,59,.15);
-
-    display:flex;
-
-    align-items:center;
-    justify-content:center;
-
-    font-size:28px;
-
-    margin-bottom:20px;
-}
-
-.page-bonplan .bp-mini-badge{
-
-    display:inline-block;
-
-    background:var(--secondary);
-
-    color:white;
-
-    padding:6px 14px;
-
-    border-radius:30px;
-
-    font-size:10px;
-
-    font-weight:800;
-
-    margin-bottom:15px;
-}
-
-.page-bonplan .bp-text-title{
-
-    color:var(--primary);
-
-    font-size:20px;
-
-    font-weight:800;
-
-    margin-bottom:12px;
-}
-
-.page-bonplan .bp-text{
-
-    color:var(--text);
-
-    line-height:1.8;
-
-    margin-bottom:18px;
-}
-
-.page-bonplan .bp-link{
-
-    color:var(--primary);
-
-    text-decoration:none;
-
-    font-weight:700;
-}
-
-.page-bonplan .bp-link:hover{
-    color:var(--blue-light);
-}
-
-/* =========================
-LIGHTBOX
-========================= */
-
-.page-bonplan .lb-bg{
-
-    display:none;
-
-    position:fixed;
-
-    inset:0;
-
-    z-index:99999;
-
-    background:rgba(0,0,0,.85);
-
-    backdrop-filter:blur(8px);
-
-    align-items:center;
-    justify-content:center;
-}
-
-.page-bonplan .lb-img{
-
     width:100%;
-
-    max-height:88vh;
-
-    object-fit:contain;
-
-    border-radius:20px;
+    aspect-ratio:4/3;
+    padding:0;
+    border:none;
+    background:var(--zn-blue-50);
+    cursor:zoom-in;
+    overflow:hidden;
 }
 
-.page-bonplan .lb-close{
+.client-app .bp-card-media img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform .5s ease;
+}
 
+.client-app .bp-card:hover .bp-card-media img{ transform:scale(1.05); }
+
+.client-app .bp-card-zoom{
     position:absolute;
-
-    top:-50px;
-    right:0;
-
+    right:14px;
+    bottom:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
     width:42px;
     height:42px;
-
-    border:none;
-
     border-radius:50%;
-
-    background:rgba(255,255,255,.2);
-
-    color:white;
-
-    cursor:pointer;
+    background:#fff;
+    color:var(--zn-blue-700);
+    box-shadow:var(--zn-shadow);
+    opacity:0;
+    transform:translateY(6px);
+    transition:opacity .25s ease, transform .25s ease;
 }
 
-.page-bonplan .lb-title{
+.client-app .bp-card:hover .bp-card-zoom,
+.client-app .bp-card-media:focus-visible .bp-card-zoom{
+    opacity:1;
+    transform:none;
+}
 
-    margin-top:15px;
+.client-app .bp-card-media:focus-visible{
+    outline:3px solid var(--zn-green-500);
+    outline-offset:-3px;
+}
 
-    color:white;
+.client-app .bp-card-body{ padding:18px 20px 20px; }
 
+.client-app .bp-card-body h3{
+    margin-top:10px;
+    font-family:var(--zn-font-title);
+    font-size:17px;
+    font-weight:700;
+    line-height:1.35;
+}
+
+.client-app .bp-text-card{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:center;
+    gap:12px;
+    padding:32px;
+    border-radius:var(--zn-radius-lg);
+    background:var(--zn-green-50);
+    border:1.5px dashed rgba(159,198,59,.7);
+}
+
+.client-app .bp-text-card .zp-card-icon{
+    margin-bottom:6px;
+    background:#fff;
+    color:var(--zn-green-600);
+}
+
+.client-app .bp-text-card h3{
+    font-family:var(--zn-font-title);
+    font-size:21px;
+    font-weight:700;
+    line-height:1.3;
+}
+
+.client-app .bp-text-card p{
+    font-size:14.5px;
+    line-height:1.7;
+    color:var(--zn-ink-soft);
+}
+
+/* ---------- Modales ---------- */
+
+.client-app .bp-modal-bg{
+    position:fixed;
+    inset:0;
+    z-index:10000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    background:rgba(10,37,64,.78);
+    backdrop-filter:blur(4px);
+    animation:bp-fade .2s ease;
+}
+
+@keyframes bp-fade{
+    from{ opacity:0; }
+    to{ opacity:1; }
+}
+
+.client-app .bp-modal{
+    position:relative;
+    max-width:min(680px, 100%);
+    max-height:100%;
+    overflow:auto;
+}
+
+.client-app .bp-modal-close{
+    position:absolute;
+    top:12px;
+    right:12px;
+    z-index:1;
+    width:40px;
+    height:40px;
+    border:none;
+    border-radius:50%;
+    background:#fff;
+    color:var(--zn-ink);
+    font-size:16px;
+    cursor:pointer;
+    box-shadow:var(--zn-shadow);
+}
+
+.client-app .bp-lightbox img{
+    display:block;
+    max-width:100%;
+    max-height:78vh;
+    border-radius:var(--zn-radius);
+}
+
+.client-app .bp-lightbox p{
+    margin-top:14px;
     text-align:center;
-
+    color:#fff;
     font-weight:600;
 }
 
-/* =========================
-MODAL
-========================= */
-
-.page-bonplan .zc-modal-bg{
-
-    display:none;
-
-    position:fixed;
-
-    inset:0;
-
-    z-index:999999;
-
-    background:rgba(0,0,0,.65);
-
-    backdrop-filter:blur(6px);
-
-    align-items:center;
-    justify-content:center;
-}
-
-.page-bonplan .zc-modal-box{
-
-    position:relative;
-
-    background:white;
-
-    width:92%;
-    max-width:480px;
-
-    padding:45px 35px;
-
-    border-radius:24px;
-
+.client-app .bp-info{
+    width:440px;
+    padding:44px 34px 36px;
+    border-radius:var(--zn-radius-lg);
+    background:#fff;
     text-align:center;
-
-    animation:scaleIn .25s ease;
 }
 
-.page-bonplan .zc-close{
-
-    position:absolute;
-
-    top:15px;
-    right:18px;
-
-    border:none;
-
-    background:none;
-
-    font-size:22px;
-
-    cursor:pointer;
-}
-
-.page-bonplan .zc-icon{
-
-    width:80px;
-    height:80px;
-
-    margin:0 auto 25px;
-
-    border-radius:20px;
-
-    background:linear-gradient(
-        135deg,
-        var(--secondary),
-        var(--secondary-dark)
-    );
-
-    display:flex;
-
+.client-app .bp-info-icon{
+    display:inline-flex;
     align-items:center;
     justify-content:center;
-
-    color:white;
-
-    font-size:34px;
-}
-
-.page-bonplan .zc-title{
-
-    color:var(--primary);
-
+    width:72px;
+    height:72px;
+    margin-bottom:20px;
+    border-radius:22px;
+    background:linear-gradient(135deg, var(--zn-blue-700), var(--zn-blue-900));
+    color:#fff;
     font-size:28px;
+}
 
+.client-app .bp-info h2{
+    font-family:var(--zn-font-title);
+    font-size:24px;
     font-weight:800;
-
-    margin-bottom:12px;
+    margin-bottom:10px;
 }
 
-.page-bonplan .zc-text{
-
-    color:var(--text);
-
-    line-height:1.8;
+.client-app .bp-info p{
+    margin-bottom:24px;
+    font-size:15px;
+    line-height:1.7;
+    color:var(--zn-ink-soft);
 }
 
-/* =========================
-RESPONSIVE
-========================= */
+@media(max-width:991px){
+    .client-app .bp-grid{ grid-template-columns:repeat(2, 1fr); }
+}
 
-@media(max-width:768px){
-
-    .page-bonplan .container{
-        padding:0 16px;
-    }
-
-    .page-bonplan .hero-section{
-        padding:90px 0;
-    }
-
-    .page-bonplan .hero-title{
-        font-size:42px;
-    }
-
-    .page-bonplan .section-title{
-        font-size:32px;
-    }
-
-    .page-bonplan .bonsplans-section{
-        padding:70px 0;
-    }
-
-    .page-bonplan .bp-grid{
-        margin-top:40px;
-        gap:20px;
-    }
-
-    .page-bonplan .zc-modal-box{
-        padding:35px 25px;
-    }
-
-    .page-bonplan .anniv-inner{
-        text-align:center;
-    }
-
-    .page-bonplan .anniv-text{
-        font-size:13px;
+@media(max-width:600px){
+    .client-app .bp-grid{ grid-template-columns:1fr; }
+    .client-app .bp-anniv{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:12px;
     }
 }
 
-@media(max-width:576px){
-
-    .page-bonplan .hero-section{
-        padding:70px 0;
-    }
-
-    .page-bonplan .hero-title{
-        font-size:32px;
-    }
-
-    .page-bonplan .hero-text{
-        font-size:15px;
-    }
-
-    .page-bonplan .hero-btn{
-        width:100%;
-        padding:16px 24px;
-    }
-
-    .page-bonplan .bonsplans-section{
-        padding:50px 0;
-    }
-
-    .page-bonplan .section-title{
-        font-size:26px;
-    }
-
-    .page-bonplan .bp-grid{
-        grid-template-columns:1fr 1fr;
-        gap:14px;
-    }
-
-    .page-bonplan .bp-footer{
-        padding:14px;
-    }
-
-    .page-bonplan .bp-name{
-        font-size:13px;
-    }
-
-    .page-bonplan .lb-close{
-        top:-42px;
-        right:0;
-        width:36px;
-        height:36px;
-    }
-
-    .page-bonplan .zc-modal-box{
-        padding:28px 20px;
-    }
-}
-
-@media(max-width:380px){
-
-    .page-bonplan .bp-grid{
-        grid-template-columns:1fr;
-    }
+@media (prefers-reduced-motion: reduce){
+    .client-app .bp-modal-bg{ animation:none; }
 }

@@ -1,10 +1,12 @@
 import { Helmet } from 'react-helmet-async';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import PageHero from '../components/PageHero.jsx';
 import ShareButtons from '../components/ShareButtons.jsx';
 import { actualites } from '../data/mockData.js';
+import { formatDate, LONG_DATE } from '../utils/locale.js';
 import { pickLang } from '../utils/i18nData.js';
-import './NewsDetail.css';
+import './Actualites.css';
 
 const FALLBACK_IMAGE = '/images/station-banner.png';
 
@@ -13,14 +15,24 @@ function NewsDetail() {
   const lang = i18n.language;
   const { id } = useParams();
   const actualite = actualites.find((a) => String(a.id) === id);
+  const newsCrumb = [{ to: '/actualites', label: t('nav.news') }];
+  const fmtDate = (d) => formatDate(d, lang, LONG_DATE);
 
   if (!actualite) {
     return (
-      <div className="page-newsdetail news-container">
-        <h1>{t('news.notFound.title')}</h1>
-        <p>
-          <Link to="/actualites">{t('news.notFound.back')}</Link>
-        </p>
+      <div className="page-newsdetail">
+        <PageHero compact title={t('news.notFound.title')} crumbs={newsCrumb} />
+        <section className="zp-section">
+          <div className="zn-wrap">
+            <div className="zp-empty">
+              <i className="fa-regular fa-newspaper" aria-hidden="true"></i>
+              <h3>{t('news.notFound.title')}</h3>
+              <Link to="/actualites" className="zn-btn zn-btn-primary">
+                {t('news.notFound.back')}
+              </Link>
+            </div>
+          </div>
+        </section>
       </div>
     );
   }
@@ -32,9 +44,10 @@ function NewsDetail() {
   const pageUrl = `${window.location.origin}/news/${actualite.id}`;
   const image = actualite.image || FALLBACK_IMAGE;
   const excerpt = contenu.slice(0, 160);
+  const others = actualites.filter((a) => a.id !== actualite.id).slice(0, 3);
 
   return (
-    <div className="page-newsdetail news-container">
+    <div className="page-newsdetail">
       <Helmet>
         <title>{titre} — ZENER</title>
         <meta name="description" content={excerpt} />
@@ -51,50 +64,70 @@ function NewsDetail() {
         <meta name="twitter:image" content={`${window.location.origin}${image}`} />
       </Helmet>
 
-      <div className="badge">{categorie}</div>
+      <PageHero image={image} eyebrow={categorie} title={titre} crumbs={newsCrumb} current={categorie}>
+        <span className="zp-hero-meta">
+          <i className="fa-regular fa-calendar" aria-hidden="true"></i>
+          <time dateTime={actualite.created_at}>{fmtDate(actualite.created_at)}</time>
+        </span>
+        <span className="zp-hero-meta">
+          <i className="fa-regular fa-user" aria-hidden="true"></i>
+          {t('news.detail.author')}
+        </span>
+      </PageHero>
 
-      <div className="news-hero">
-        <img
-          src={image}
-          alt={titre}
-          onError={(e) => {
-            e.currentTarget.onerror = null;
-            e.currentTarget.src = FALLBACK_IMAGE;
-          }}
-        />
+      <section className="zp-section">
+        <div className="zn-wrap article-layout">
+          <article className="article-main">
+            <figure className={`article-cover${actualite.poster ? ' is-poster' : ''}`}>
+              <img
+                src={image}
+                alt={titre}
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = FALLBACK_IMAGE;
+                }}
+              />
+            </figure>
 
-        <div className="news-hero-overlay"></div>
+            <div className="article-body">
+              {contenu.split('\n').map((line, i) => (
+                <p key={i}>{line}</p>
+              ))}
+            </div>
 
-        <div className="news-hero-text">
-          <h1>{titre}</h1>
+            <div className="article-foot">
+              <Link to="/actualites" className="zp-back">
+                <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                {t('news.notFound.back')}
+              </Link>
+              <ShareButtons url={pageUrl} title={titre} />
+            </div>
+          </article>
 
-          <div className="news-meta">
-            <span>
-              📅{' '}
-              {new Date(actualite.created_at).toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR', {
-                day: 'numeric',
-                month: 'short',
-                year: 'numeric',
-              })}
-            </span>
-            <span>• {t('news.detail.author')}</span>
-          </div>
+          {others.length > 0 && (
+            <aside className="zp-aside article-aside">
+              <h2>{t('home.newsBlock.title')}</h2>
+              <ul className="article-related">
+                {others.map((a) => (
+                  <li key={a.id}>
+                    <Link to={`/news/${a.id}`}>
+                      <img src={a.image || FALLBACK_IMAGE} alt="" loading="lazy" />
+                      <span>
+                        <small>{fmtDate(a.created_at)}</small>
+                        <strong>{pickLang(a.titre, lang)}</strong>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Link to="/actualites" className="zp-link-pill">
+                {t('home.newsBlock.seeAll')}
+                <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </Link>
+            </aside>
+          )}
         </div>
-      </div>
-
-      <div className="news-body">
-        {contenu.split('\n').map((line, i) => (
-          <p key={i}>{line}</p>
-        ))}
-      </div>
-
-      <div className="back-area">
-        <Link to="/actualites" className="back-btn">
-          {t('news.detail.back')}
-        </Link>
-
-        <ShareButtons url={pageUrl} title={titre} />
-      </div>
+      </section>
     </div>
   );
 }

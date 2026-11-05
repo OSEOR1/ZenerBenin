@@ -1,0 +1,31 @@
+{
+  "hero": {
+    "badge": "NOTÍCIAS ZENER",
+    "title": "Acompanhe as últimas informações e eventos da ZENER",
+    "text": "Descubra as nossas notícias, as nossas iniciativas, os nossos projetos e os eventos que marcam a vida da nossa empresa."
+  },
+  "intro": {
+    "subtitle": "As nossas publicações",
+    "title": "Toda a atualidade da ZENER",
+    "text": "Encontre regularmente as últimas novidades sobre as nossas atividades, as nossas inovações, os nossos compromissos e a evolução do setor energético no Benim."
+  },
+  "filters": {
+    "ariaLabel": "Filtrar por categoria",
+    "all": "Tudo"
+  },
+  "empty": "Ainda não há notícias nesta categoria.",
+  "readMore": "Ler o artigo →",
+  "cta": {
+    "title": "Mantenhamo-nos ligados",
+    "text": "Acompanhe todas as notícias da ZENER e os nossos próximos eventos.",
+    "button": "Contacte-nos"
+  },
+  "notFound": {
+    "title": "Notícia não encontrada",
+    "back": "Voltar às notícias"
+  },
+  "detail": {
+    "back": "← Voltar às notícias",
+    "author": "ZENER Notícias"
+  }
+}

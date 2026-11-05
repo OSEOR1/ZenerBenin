@@ -1,0 +1,79 @@
+{
+  "hero": {
+    "badge": "OS NOSSOS SERVIÇOS",
+    "title": "Soluções energéticas adaptadas às suas necessidades"
+  },
+  "intro": {
+    "title": "Uma experiência energética completa",
+    "text": "Graças à sua rede nacional e ao seu saber-fazer, a ZENER propõe serviços de qualidade que respondem às necessidades tanto de particulares como de profissionais."
+  },
+  "grid": {
+    "sectionTitle": "As nossas áreas de intervenção",
+    "cards": {
+      "fuel": {
+        "title": "Distribuição de combustíveis",
+        "text": "Rede nacional de postos de abastecimento que oferece combustíveis de qualidade."
+      },
+      "gas": {
+        "title": "Gás doméstico",
+        "text": "Soluções energéticas adaptadas às famílias."
+      },
+      "lubricants": {
+        "title": "Lubrificantes",
+        "text": "Produtos de alto desempenho para veículos e indústrias."
+      },
+      "proximity": {
+        "title": "Serviços de proximidade",
+        "text": "Soluções inovadoras para simplificar o dia a dia."
+      },
+      "environment": {
+        "title": "Ambiente e ecossistema",
+        "text": "Iniciativas sustentáveis e ações em prol da preservação do ambiente."
+      }
+    }
+  },
+  "why": {
+    "title": "Porquê escolher a ZENER?",
+    "items": {
+      "network": "Rede nacional eficiente",
+      "products": "Produtos certificados e fiáveis",
+      "service": "Apoio ao cliente reativo",
+      "innovation": "Inovação permanente",
+      "team": "Equipa experiente"
+    }
+  },
+  "process": {
+    "title": "A nossa abordagem",
+    "steps": {
+      "analysis": "Análise",
+      "advice": "Aconselhamento",
+      "implementation": "Implementação",
+      "monitoring": "Acompanhamento"
+    }
+  },
+  "cta": {
+    "title": "Precisa de uma solução energética?",
+    "text": "As nossas equipas estão à sua disposição.",
+    "button": "Contacte-nos"
+  },
+  "energies": {
+    "eyebrow": "Empresa de energias",
+    "title": "Todas as energias, um só parceiro",
+    "text": "Dos combustíveis convencionais às energias renováveis, a ZENER cobre todas as necessidades energéticas de particulares, empresas e instituições.",
+    "items": [
+      "Gasóleo",
+      "Super",
+      "Jet A1",
+      "Fuelóleo",
+      "Gás butano",
+      "Propano",
+      "Hidrogénio",
+      "GNC",
+      "Lubrificantes",
+      "Betume",
+      "Energia elétrica",
+      "Energia solar",
+      "Energia eólica"
+    ]
+  }
+}

@@ -36,7 +36,16 @@
     "locations": "Cotonou",
     "joinUs": "Follow us",
     "privacyPolicy": "Privacy Policy",
-    "copyright": "COPYRIGHT © ZENER 2026"
+    "copyright": "COPYRIGHT © ZENER 2026",
+    "about": "Energy company: diesel, super, Jet A1, fuel oil, butane, propane, hydrogen, CNG, lubricants, bitumen… as well as electric, solar and wind energy.",
+    "products": "Products",
+    "services": "Services",
+    "information": "Information",
+    "businessSolutions": "Business solutions",
+    "shop": "Online shop",
+    "follow": "Follow us",
+    "rights": "All rights reserved.",
+    "website": "Group website"
   },
   "search": {
     "placeholder": "Search for news, a product...",
@@ -55,7 +64,12 @@
     "welcome": "Hi 👋 How can we help you today?",
     "placeholder": "Type your message...",
     "inputLabel": "Your message",
-    "send": "Send"
+    "send": "Send",
+    "subtitle": "Virtual assistant · instant answers",
+    "typing": "The assistant is typing…",
+    "restart": "New conversation",
+    "you": "You",
+    "bot": "ZENER assistant"
   },
   "shareButtons": {
     "label": "Share:",
@@ -84,5 +98,11 @@
     "submitError": "Subscription failed. Please try again.",
     "consentPrefix": "I agree that my data will be used in accordance with the",
     "privacyPolicy": "privacy policy"
+  },
+  "topbar": {
+    "clientSpace": "Client space"
+  },
+  "breadcrumb": {
+    "label": "Breadcrumb"
   }
 }
