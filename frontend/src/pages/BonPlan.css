@@ -257,3 +257,9 @@
 @media (prefers-reduced-motion: reduce){
     .client-app .bp-modal-bg{ animation:none; }
 }
+
+/* mobile : l'encart « 15 ans » ne doit pas chevaucher les boutons du bandeau */
+@media(max-width:720px){
+    .client-app .bp-anniv-wrap{ margin-top:20px; }
+    .client-app .bp-anniv{ box-shadow:var(--zn-shadow); }
+}

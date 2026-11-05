@@ -38,11 +38,26 @@
       "text": "Merci pour votre prise de contact. Notre équipe vous répondra dans les plus brefs délais."
     },
     "fields": {
-      "name": { "label": "Nom complet *", "placeholder": "Votre nom complet" },
-      "email": { "label": "Adresse email *", "placeholder": "exemple@email.com" },
-      "phone": { "label": "Téléphone", "placeholder": "+229 XX XX XX XX" },
-      "subject": { "label": "Sujet *", "placeholder": "Objet de votre demande" },
-      "message": { "label": "Votre message *", "placeholder": "Décrivez votre demande..." }
+      "name": {
+        "label": "Nom complet *",
+        "placeholder": "Votre nom complet"
+      },
+      "email": {
+        "label": "Adresse email *",
+        "placeholder": "exemple@email.com"
+      },
+      "phone": {
+        "label": "Téléphone",
+        "placeholder": "+229 XX XX XX XX"
+      },
+      "subject": {
+        "label": "Sujet *",
+        "placeholder": "Objet de votre demande"
+      },
+      "message": {
+        "label": "Votre message *",
+        "placeholder": "Décrivez votre demande..."
+      }
     },
     "submitCta": "Envoyer le message"
   },

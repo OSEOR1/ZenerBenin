@@ -33,6 +33,11 @@
 
 body{ margin:0; }
 
+/* Aucun défilement horizontal sur mobile. `clip` (et non `hidden`) ne crée
+   pas de conteneur de défilement : l'en-tête sticky continue de fonctionner. */
+html, body{ overflow-x:clip; }
+.client-app{ overflow-x:clip; }
+
 .client-app{
     background:var(--zn-bg);
     color:var(--zn-ink);

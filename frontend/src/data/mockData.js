@@ -164,7 +164,7 @@ export const actualites = [
   },
   {
     id: 2,
-    titre: { fr: 'Politique QHSE : notre engagement au quotidien', en: 'QHSE Policy: our daily commitment', pt: "Política QHSE: o nosso compromisso diário" },
+    titre: { fr: 'Politique QHSE : notre engagement au quotidien', en: 'QHSE Policy: our daily commitment', pt: "Política QHSE: o nosso compromisso diário" },
     categorie: { fr: 'QHSE', en: 'QHSE', pt: "QHSE" },
     created_at: '2026-05-28',
     image: '/images/qualite2.jpg',
@@ -182,7 +182,7 @@ export const actualites = [
   },
   {
     id: 3,
-    titre: { fr: 'ZenCard : déjà plus de 5000 utilisateurs satisfaits', en: 'ZenCard: already over 5,000 satisfied users', pt: "ZenCard: já mais de 5000 utilizadores satisfeitos" },
+    titre: { fr: 'ZenCard : déjà plus de 5000 utilisateurs satisfaits', en: 'ZenCard: already over 5,000 satisfied users', pt: "ZenCard: já mais de 5000 utilizadores satisfeitos" },
     categorie: { fr: 'ZenCard', en: 'ZenCard', pt: "ZenCard" },
     created_at: '2026-05-10',
     image: '/images/zencard_product.jpg',
@@ -198,12 +198,12 @@ export const actualites = [
       pt: "O cartão ZenCard continua a ter sucesso junto de particulares e empresas beninenses, simplificando cada dia um pouco mais a gestão das despesas de combustível graças a um pagamento rápido e seguro em toda a rede ZENER.",
     },
   },
-  // Visuels publiés par Zener Bénin (affiches carrées : `poster: true` pour
+  // Visuels publiés par Zener Bénin (affiches carrées : `poster: true` pour
   // les afficher en entier plutôt que recadrés).
   {
     id: 4,
     titre: {
-      fr: 'Pâques : Zener Bénin vous souhaite une joyeuse fête',
+      fr: 'Pâques : Zener Bénin vous souhaite une joyeuse fête',
       en: 'Easter: Zener Benin wishes you a happy celebration',
       pt: 'Páscoa: a Zener Benim deseja-lhe uma feliz celebração',
     },
@@ -261,10 +261,10 @@ export const actualites = [
 ];
 
 // Gamme Enora.bj (Zener Bénin) — 5 formats (3 / 6 / 12,5 / 25 / 50 kg).
-// Photos : vraies bouteilles jaunes enora.bj, découpées depuis le visuel
-// officiel fourni par le client (public/images/enora/, bannière complète :
+// Photos : vraies bouteilles jaunes enora.bj, découpées depuis le visuel
+// officiel fourni par le client (public/images/enora/, bannière complète :
 // enora-gamme.jpg). Prix du 3kg estimé par extrapolation (pas de référence
-// client) — à confirmer ; les autres formats reprennent les prix déjà
+// client) — à confirmer ; les autres formats reprennent les prix déjà
 // communiqués par le client.
 export const boutiqueProducts = [
   { id: 1, name: 'Enora 3Kg', price: '9 900 FCFA', image: '/images/enora/enora-3kg.jpg', category: 'gas' },

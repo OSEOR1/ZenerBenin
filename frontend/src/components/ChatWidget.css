@@ -325,14 +325,16 @@
         height:52px;
     }
 
+    /* au-dessus de l'en-tête sticky (z-index 9999) et sur toute la hauteur utile */
     .chat-window{
+        z-index:10001;
+        top:12px;
         right:12px;
         left:12px;
+        bottom:136px;
         width:auto;
         max-width:none;
-        bottom:136px;
-        height:calc(100vh - 160px);
-        height:calc(100dvh - 160px);
+        height:auto;
     }
 }
 

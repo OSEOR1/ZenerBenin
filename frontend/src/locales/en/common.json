@@ -13,7 +13,8 @@
     "clientSpace": "Client Area",
     "cart": "Cart",
     "search": "Search",
-    "openMenu": "Open menu"
+    "openMenu": "Open menu",
+    "closeMenu": "Close the menu"
   },
   "footer": {
     "tagline": "We bring you energy",

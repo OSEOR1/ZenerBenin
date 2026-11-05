@@ -99,6 +99,16 @@ function Navbar() {
           </Link>
 
           <nav className={`zn-nav${menuOpen ? ' is-open' : ''}`} id="znNav" aria-label="Navigation principale">
+            {/* en-tête du menu mobile : logo + bouton fermer toujours visible */}
+            <div className="zn-nav-head">
+              <Link to="/" className="zn-logo zn-logo--menu" aria-label="ZENER" onClick={closeMenu}>
+                <img src="/images/logo.png" alt="ZENER" />
+              </Link>
+              <button type="button" className="zn-nav-close" onClick={closeMenu} aria-label={t('nav.closeMenu')}>
+                <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+
             <ul>
               {NAV_LINKS.map((link) => (
                 <li key={link.to}>

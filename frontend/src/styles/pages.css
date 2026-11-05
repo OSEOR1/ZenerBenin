@@ -1049,7 +1049,7 @@
 @media(max-width:720px){
     /* sur mobile le texte couvre toute l'image : voile plus uniforme */
     .client-app .zp-hero:not(.zp-hero--plain) .zp-hero-shade{
-        background:linear-gradient(180deg, rgba(10,37,64,.82) 0%, rgba(10,37,64,.9) 60%, rgba(10,37,64,.95) 100%);
+        background:linear-gradient(180deg, rgba(10,37,64,.9) 0%, rgba(10,37,64,.93) 60%, rgba(10,37,64,.97) 100%);
     }
     .client-app .zp-head--row{
         flex-direction:column;

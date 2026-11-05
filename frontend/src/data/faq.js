@@ -3,14 +3,14 @@ export const faqs = [
     id: 1,
     category: 'zencard',
     question: {
-      fr: "Qu'est-ce que la ZenCard et comment l'obtenir ?",
+      fr: "Qu'est-ce que la ZenCard et comment l'obtenir ?",
       en: 'What is the ZenCard and how do I get one?',
       pt: "O que é o ZenCard e como obtê-lo?",
     },
     answer: {
       fr:
         "La ZenCard est la carte de paiement carburant de ZENER, disponible pour les particuliers et " +
-        "les entreprises. Vous pouvez en faire la demande directement depuis la page ZenCard du site : " +
+        "les entreprises. Vous pouvez en faire la demande directement depuis la page ZenCard du site : " +
         "il suffit de remplir le formulaire et de vous présenter dans la station de retrait choisie avec " +
         "une pièce d'identité.",
       en:
@@ -23,7 +23,7 @@ export const faqs = [
   {
     id: 2,
     category: 'zencard',
-    question: { fr: 'Comment recharger ma ZenCard ?', en: 'How do I top up my ZenCard?', pt: "Como recarregar o meu ZenCard?" },
+    question: { fr: 'Comment recharger ma ZenCard ?', en: 'How do I top up my ZenCard?', pt: "Como recarregar o meu ZenCard?" },
     answer: {
       fr:
         "Vous pouvez recharger votre ZenCard directement en station, ou suivre l'évolution de votre solde " +
@@ -37,7 +37,7 @@ export const faqs = [
   {
     id: 3,
     category: 'stations',
-    question: { fr: 'Où puis-je trouver ZENER Bénin ?', en: 'Where can I find Zener Benin?', pt: "Onde posso encontrar a ZENER Benim?" },
+    question: { fr: 'Où puis-je trouver ZENER Bénin ?', en: 'Where can I find Zener Benin?', pt: "Onde posso encontrar a ZENER Benim?" },
     answer: {
       fr:
         'La page Stations indique notre siège à Cotonou, avec la possibilité d\'obtenir votre itinéraire ' +
@@ -51,7 +51,7 @@ export const faqs = [
   {
     id: 4,
     category: 'reclamations',
-    question: { fr: 'Comment déposer une réclamation ?', en: 'How do I file a complaint?', pt: "Como apresentar uma reclamação?" },
+    question: { fr: 'Comment déposer une réclamation ?', en: 'How do I file a complaint?', pt: "Como apresentar uma reclamação?" },
     answer: {
       fr:
         'Connectez-vous à votre Portail Client puis rendez-vous dans « Mes réclamations » pour en créer une ' +
@@ -65,7 +65,7 @@ export const faqs = [
   {
     id: 5,
     category: 'boutique',
-    question: { fr: 'Quels produits propose la boutique ZENER ?', en: 'What products does the ZENER shop offer?', pt: "Que produtos propõe a loja ZENER?" },
+    question: { fr: 'Quels produits propose la boutique ZENER ?', en: 'What products does the ZENER shop offer?', pt: "Que produtos propõe a loja ZENER?" },
     answer: {
       fr:
         'Notre boutique propose des lubrifiants, du gaz domestique, des accessoires et équipements liés à ' +
@@ -79,7 +79,7 @@ export const faqs = [
   {
     id: 6,
     category: 'contact',
-    question: { fr: 'Comment contacter le service client ?', en: 'How do I contact customer service?', pt: "Como contactar o apoio ao cliente?" },
+    question: { fr: 'Comment contacter le service client ?', en: 'How do I contact customer service?', pt: "Como contactar o apoio ao cliente?" },
     answer: {
       fr:
         "Depuis la page Contact, par téléphone, ou directement via votre Portail Client une fois connecté. " +
@@ -93,7 +93,7 @@ export const faqs = [
   {
     id: 7,
     category: 'zencard',
-    question: { fr: 'La ZenCard est-elle payante ?', en: 'Is there a fee for the ZenCard?', pt: "O ZenCard é pago?" },
+    question: { fr: 'La ZenCard est-elle payante ?', en: 'Is there a fee for the ZenCard?', pt: "O ZenCard é pago?" },
     answer: {
       fr:
         "Les frais éventuels liés à l'émission et à l'utilisation de la ZenCard dépendent du type de " +
@@ -108,7 +108,7 @@ export const faqs = [
   {
     id: 8,
     category: 'entreprise',
-    question: { fr: 'ZENER propose-t-il des solutions pour les entreprises ?', en: 'Does ZENER offer solutions for businesses?', pt: "A ZENER propõe soluções para empresas?" },
+    question: { fr: 'ZENER propose-t-il des solutions pour les entreprises ?', en: 'Does ZENER offer solutions for businesses?', pt: "A ZENER propõe soluções para empresas?" },
     answer: {
       fr:
         "Oui, ZENER accompagne les entreprises, PME et institutions avec des solutions énergétiques et de " +

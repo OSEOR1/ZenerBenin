@@ -21,19 +21,43 @@
     "badge": "ZenCard",
     "enlarge": "🔍 Agrandir",
     "items": {
-      "pub2": { "alt": "ZenCard Pub 2", "title": "ZenCard — Offre Spéciale" },
-      "pub3": { "alt": "ZenCard Pub 3", "title": "ZenCard — Promotion Exclusive" },
-      "pub5": { "alt": "ZenCard Pub 5", "title": "ZenCard — Bon Plan #5" },
-      "pub5b": { "alt": "ZenCard Pub 5B", "title": "ZenCard — Édition Spéciale" },
-      "pub6": { "alt": "ZenCard Pub 6", "title": "ZenCard — Bon Plan #6" },
-      "pub6b": { "alt": "ZenCard Pub 6B", "title": "ZenCard — Offre Limitée" },
-      "pub7": { "alt": "ZenCard Pub 7", "title": "ZenCard — Bon Plan #7" },
-      "product": { "alt": "ZenCard Produit", "title": "ZenCard — Le Produit" }
+      "pub2": {
+        "alt": "ZenCard Pub 2",
+        "title": "ZenCard — Offre Spéciale"
+      },
+      "pub3": {
+        "alt": "ZenCard Pub 3",
+        "title": "ZenCard — Promotion Exclusive"
+      },
+      "pub5": {
+        "alt": "ZenCard Pub 5",
+        "title": "ZenCard — Bon Plan #5"
+      },
+      "pub5b": {
+        "alt": "ZenCard Pub 5B",
+        "title": "ZenCard — Édition Spéciale"
+      },
+      "pub6": {
+        "alt": "ZenCard Pub 6",
+        "title": "ZenCard — Bon Plan #6"
+      },
+      "pub6b": {
+        "alt": "ZenCard Pub 6B",
+        "title": "ZenCard — Offre Limitée"
+      },
+      "pub7": {
+        "alt": "ZenCard Pub 7",
+        "title": "ZenCard — Bon Plan #7"
+      },
+      "product": {
+        "alt": "ZenCard Produit",
+        "title": "ZenCard — Le Produit"
+      }
     }
   },
   "textCard": {
     "badge": "Bon Plan",
-    "title": "Formation Gratuite : Excel RH",
+    "title": "Formation Gratuite : Excel RH",
     "text": "Kapi Consult vous offre un accès gratuit à sa formation Excel RH.",
     "link": "Voir le détail →"
   },

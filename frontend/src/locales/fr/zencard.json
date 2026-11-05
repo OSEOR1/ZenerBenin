@@ -4,7 +4,7 @@
     "title": "La carte qui simplifie vos achats de carburant"
   },
   "benefits": {
-    "heading": "Pourquoi choisir la ZenCard ?",
+    "heading": "Pourquoi choisir la ZenCard ?",
     "imageAlt": "ZenCard ZENER",
     "cards": {
       "speed": {
@@ -26,7 +26,7 @@
     }
   },
   "steps": {
-    "heading": "Comment obtenir votre ZenCard ?",
+    "heading": "Comment obtenir votre ZenCard ?",
     "items": {
       "form": {
         "title": "Remplissez le formulaire",

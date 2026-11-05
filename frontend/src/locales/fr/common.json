@@ -13,7 +13,8 @@
     "clientSpace": "Espace client",
     "cart": "Panier",
     "search": "Rechercher",
-    "openMenu": "Ouvrir le menu"
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu"
   },
   "footer": {
     "tagline": "Nous vous apportons l'énergie",
@@ -37,7 +38,7 @@
     "joinUs": "Rejoignez-nous",
     "privacyPolicy": "Politique de confidentialité",
     "copyright": "COPYRIGHT © ZENER 2026",
-    "about": "Société d'énergies : gasoil, super, Jet A1, fuel oil, gaz butane, propane, hydrogène, CNG, lubrifiants, bitume… mais aussi énergie électrique, solaire et éolienne.",
+    "about": "Société d'énergies : gasoil, super, Jet A1, fuel oil, gaz butane, propane, hydrogène, CNG, lubrifiants, bitume… mais aussi énergie électrique, solaire et éolienne.",
     "products": "Produits",
     "services": "Services",
     "information": "Informations",
@@ -52,7 +53,7 @@
     "ariaLabel": "Rechercher sur le site",
     "close": "Fermer la recherche",
     "hint": "Tapez pour rechercher dans les actualités et la boutique.",
-    "noResults": "Aucun résultat pour « {{query}} ».",
+    "noResults": "Aucun résultat pour « {{query}} ».",
     "typeNews": "Actualité",
     "typeProduct": "Produit"
   },
@@ -61,7 +62,7 @@
     "toggleClose": "Fermer le chat",
     "windowLabel": "Assistance ZENER",
     "header": "ZENER — Assistance",
-    "welcome": "Bonjour 👋 Comment pouvons-nous vous aider aujourd'hui ?",
+    "welcome": "Bonjour 👋 Comment pouvons-nous vous aider aujourd'hui ?",
     "placeholder": "Écrivez votre message...",
     "inputLabel": "Votre message",
     "send": "Envoyer",
@@ -72,10 +73,10 @@
     "bot": "Assistant ZENER"
   },
   "shareButtons": {
-    "label": "Partager :",
+    "label": "Partager :",
     "shareOn": "Partager sur {{network}}",
     "copyLink": "Copier le lien",
-    "copied": "Lien copié !"
+    "copied": "Lien copié !"
   },
   "promoModal": {
     "close": "Fermer"
@@ -92,7 +93,7 @@
     "placeholder": "Votre adresse email",
     "submit": "S'inscrire",
     "submitting": "...",
-    "success": "Merci ! Votre inscription a bien été prise en compte.",
+    "success": "Merci ! Votre inscription a bien été prise en compte.",
     "invalidEmail": "Merci de renseigner une adresse email valide.",
     "consentRequired": "Merci d'accepter la politique de confidentialité pour continuer.",
     "submitError": "L'inscription a échoué. Merci de réessayer.",

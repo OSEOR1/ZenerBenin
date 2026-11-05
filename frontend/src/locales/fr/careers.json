@@ -6,7 +6,7 @@
     "text": "Rejoignez une entreprise dynamique qui participe activement au développement énergétique du Bénin et investit dans le talent de ses collaborateurs."
   },
   "intro": {
-    "title": "Pourquoi rejoindre ZENER ?",
+    "title": "Pourquoi rejoindre ZENER ?",
     "text": "Chez ZENER, nous croyons que notre réussite repose sur les femmes et les hommes qui composent notre équipe. Nous favorisons le développement des compétences, l'innovation et l'esprit d'équipe."
   },
   "values": {
@@ -43,7 +43,7 @@
   },
   "application": {
     "title": "Candidature spontanée",
-    "text": "Vous ne trouvez pas l'offre correspondant à votre profil ? Envoyez-nous votre candidature et notre équipe l'étudiera avec attention.",
+    "text": "Vous ne trouvez pas l'offre correspondant à votre profil ? Envoyez-nous votre candidature et notre équipe l'étudiera avec attention.",
     "namePlaceholder": "Nom complet",
     "emailPlaceholder": "Adresse email",
     "phonePlaceholder": "Téléphone",
@@ -65,7 +65,7 @@
       "backLink": "Retour aux offres"
     },
     "success": {
-      "title": "Félicitations !",
+      "title": "Félicitations !",
       "text": "Votre candidature a été envoyée avec succès.",
       "close": "Fermer"
     },

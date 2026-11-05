@@ -14,9 +14,18 @@
   "form": {
     "contactTitle": "Vos coordonnées",
     "fields": {
-      "name": { "label": "Nom complet", "placeholder": "Votre nom et prénom" },
-      "phone": { "label": "Téléphone", "placeholder": "+229 XX XX XX XX" },
-      "email": { "label": "Email", "placeholder": "vous@exemple.com" }
+      "name": {
+        "label": "Nom complet",
+        "placeholder": "Votre nom et prénom"
+      },
+      "phone": {
+        "label": "Téléphone",
+        "placeholder": "+229 XX XX XX XX"
+      },
+      "email": {
+        "label": "Email",
+        "placeholder": "vous@exemple.com"
+      }
     },
     "deliveryTitle": "Mode de récupération",
     "delivery": {
@@ -35,7 +44,7 @@
     "submitCta": "Confirmer la commande"
   },
   "success": {
-    "title": "Commande confirmée !",
+    "title": "Commande confirmée !",
     "text": "Merci, votre commande {{orderNumber}} a bien été enregistrée. Notre équipe vous contactera pour la confirmer.",
     "backHome": "Retour à l'accueil",
     "backShop": "Continuer mes achats"

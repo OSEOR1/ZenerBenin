@@ -946,7 +946,7 @@
     .client-app .zh-hero{ height:auto; min-height:600px; }
     .client-app .zh-slide-content{ padding-top:60px; padding-bottom:150px; }
     .client-app .zh-slide-shade{
-        background:linear-gradient(0deg, rgba(10,37,64,.96) 10%, rgba(10,37,64,.7) 60%, rgba(10,37,64,.45) 100%);
+        background:linear-gradient(0deg, rgba(10,37,64,.97) 0%, rgba(10,37,64,.9) 55%, rgba(10,37,64,.82) 100%);
     }
     .client-app .zh-hero-controls{ bottom:96px; }
     .client-app .zh-arrows button{ width:42px; height:42px; }

@@ -13,7 +13,8 @@
     "clientSpace": "Área de cliente",
     "cart": "Carrinho",
     "search": "Pesquisar",
-    "openMenu": "Abrir o menu"
+    "openMenu": "Abrir o menu",
+    "closeMenu": "Fechar o menu"
   },
   "footer": {
     "tagline": "Levamos-lhe a energia",
